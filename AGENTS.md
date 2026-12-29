@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site-wide layout (header, footer, skip link) lives in `src/routes/__root.tsx`; shared marketing pieces live in `src/components/site/`, page copy data in `src/content/site.ts`. Why: pages stay thin and copy is edited in one place.
+- Product visuals are coded components, not screenshots. Why: they follow the theme tokens and stay sharp at every size.
+- All enquiries and waitlist requests go through the one `submitEnquiry` server function into `contact_submissions`; the table has no public policies. Why: visitors must never read leads.

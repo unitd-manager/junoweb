@@ -10,33 +10,81 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomationToolsRouteImport } from './routes/automation-tools'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as JunoAiRouteImport } from './routes/juno-ai'
+import { Route as WhatsappAutomationRouteImport } from './routes/whatsapp-automation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomationToolsRoute = AutomationToolsRouteImport.update({
+  id: '/automation-tools',
+  path: '/automation-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JunoAiRoute = JunoAiRouteImport.update({
+  id: '/juno-ai',
+  path: '/juno-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsappAutomationRoute = WhatsappAutomationRouteImport.update({
+  id: '/whatsapp-automation',
+  path: '/whatsapp-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automation-tools': typeof AutomationToolsRoute
+  '/contact': typeof ContactRoute
+  '/juno-ai': typeof JunoAiRoute
+  '/whatsapp-automation': typeof WhatsappAutomationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automation-tools': typeof AutomationToolsRoute
+  '/contact': typeof ContactRoute
+  '/juno-ai': typeof JunoAiRoute
+  '/whatsapp-automation': typeof WhatsappAutomationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automation-tools': typeof AutomationToolsRoute
+  '/contact': typeof ContactRoute
+  '/juno-ai': typeof JunoAiRoute
+  '/whatsapp-automation': typeof WhatsappAutomationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/automation-tools' | '/contact' | '/juno-ai' | '/whatsapp-automation'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/automation-tools' | '/contact' | '/juno-ai' | '/whatsapp-automation'
+  id:
+    | '__root__'
+    | '/'
+    | '/automation-tools'
+    | '/contact'
+    | '/juno-ai'
+    | '/whatsapp-automation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomationToolsRoute: typeof AutomationToolsRoute
+  ContactRoute: typeof ContactRoute
+  JunoAiRoute: typeof JunoAiRoute
+  WhatsappAutomationRoute: typeof WhatsappAutomationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +96,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automation-tools': {
+      id: '/automation-tools'
+      path: '/automation-tools'
+      fullPath: '/automation-tools'
+      preLoaderRoute: typeof AutomationToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/juno-ai': {
+      id: '/juno-ai'
+      path: '/juno-ai'
+      fullPath: '/juno-ai'
+      preLoaderRoute: typeof JunoAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whatsapp-automation': {
+      id: '/whatsapp-automation'
+      path: '/whatsapp-automation'
+      fullPath: '/whatsapp-automation'
+      preLoaderRoute: typeof WhatsappAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomationToolsRoute: AutomationToolsRoute,
+  ContactRoute: ContactRoute,
+  JunoAiRoute: JunoAiRoute,
+  WhatsappAutomationRoute: WhatsappAutomationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
