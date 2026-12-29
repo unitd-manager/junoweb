@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarCheck, Check } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { BookingChat, ChatSnippet } from "@/components/site/chat";
@@ -12,7 +11,7 @@ import {
   SectionHeading,
 } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
-import { INDUSTRIES } from "@/content/site";
+import { INDUSTRIES, PRODUCT_LINKS } from "@/content/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -66,11 +65,12 @@ function Home() {
         <SectionHeading
           title={
             <>
-              Three products, <Gold>one less thing</Gold> to worry about
+              Software for the work you <Gold>repeat every day</Gold>
             </>
           }
+          text="Two products are ready to set up. Four more are on the way, each with its own waitlist."
         />
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           <ProductCard
             to="/whatsapp-automation"
             title="WhatsApp Automation"
@@ -85,41 +85,20 @@ function Home() {
             }
           />
           <ProductCard
-            to="/automation-tools"
-            title="Automation Tools"
-            badge
-            text="Find customers, improve your website, reply on social media and keep your team on track."
-            visual={
-              <ul className="space-y-2 text-sm">
-                {["Outreach emails sent", "Website audit finished", "Comment replies on"].map(
-                  (item) => (
-                    <li key={item} className="flex items-center gap-3 rounded-xl bg-raised p-3">
-                      <Check className="size-4 text-primary" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ),
-                )}
-              </ul>
-            }
-          />
-          <ProductCard
             to="/juno-ai"
             title="Juno AI"
             text="Bookings, schedules, customers and sales in one app, for ₹499 per month."
             visual={
-              <div className="rounded-2xl bg-raised p-4">
-                <p className="flex items-center gap-2 text-sm font-semibold">
-                  <CalendarCheck className="size-4 text-primary" aria-hidden="true" />
-                  Wednesday
-                </p>
+              <div className="rounded-xl bg-raised p-4">
+                <p className="text-sm font-semibold">Wednesday</p>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center text-sm">
                   {["10:00", "11:30", "1:00", "2:30", "4:00", "5:30"].map((slot, i) => (
                     <span
                       key={slot}
                       className={
                         i === 1 || i === 4
-                          ? "rounded-lg bg-primary py-2 font-semibold text-primary-foreground"
-                          : "rounded-lg bg-background/60 py-2"
+                          ? "rounded-md bg-primary py-1.5 font-semibold text-primary-foreground"
+                          : "rounded-md bg-background/60 py-1.5"
                       }
                     >
                       {slot}
@@ -130,65 +109,61 @@ function Home() {
             }
           />
         </div>
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PRODUCT_LINKS.filter((product) => product.soon).map((product) => (
+            <li key={product.to} className="reveal">
+              <Link
+                to={product.to}
+                className="lit flex h-full flex-col rounded-xl border bg-background p-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <h3 className="text-lg leading-snug">{product.label}</h3>
+                <p className="mt-1.5 mb-5 text-[0.95rem] text-muted-foreground">{product.blurb}</p>
+                <span className="mt-auto text-sm font-semibold text-primary">Coming soon</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-          <SectionHeading
-            className="lg:sticky lg:top-28 lg:self-start"
-            title={
-              <>
-                Made for the businesses on <Gold>your street</Gold>
-              </>
-            }
-            text="If your customers message, book, pay or come back, there is something here we can automate for you."
-          />
-          <ul className="reveal grid grid-cols-2 gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-3">
-            {INDUSTRIES.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="flex min-h-36 flex-col justify-between gap-6 bg-background p-5 transition-colors hover:bg-card"
-              >
-                <Icon className="size-8 text-primary" strokeWidth={1.4} aria-hidden="true" />
-                <span className="text-lg leading-tight">{label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SectionHeading
+          title={
+            <>
+              Made for the businesses on <Gold>your street</Gold>
+            </>
+          }
+          text="If your customers message, book, pay or come back, there is something here we can automate for you."
+        />
+        <ul className="reveal mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {INDUSTRIES.map((industry) => (
+            <li key={industry} className="lift rounded-lg border bg-card px-4 py-3.5">
+              {industry}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section tone="raised">
         <SectionHeading
-          className="mx-auto text-center"
           title={
             <>
               You explain it <Gold>once</Gold>
             </>
           }
         />
-        <div className="relative mt-14">
-          <svg
-            viewBox="0 0 1200 80"
-            preserveAspectRatio="none"
-            fill="none"
+        <div className="relative mt-8">
+          <div
+            className="absolute inset-x-0 top-6 hidden h-px bg-lilac/50 md:block"
             aria-hidden="true"
-            className="absolute top-0 hidden h-20 w-full overflow-visible md:block"
-          >
-            <path
-              d="M200 40C330 0 470 80 600 40S870 80 1000 40"
-              className="stroke-lilac"
-              strokeWidth="1.5"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-          <ol className="relative grid gap-12 md:grid-cols-3 md:gap-8">
+          />
+          <ol className="relative grid gap-8 md:grid-cols-3 md:gap-8">
             {STEPS.map((step, i) => (
-              <li key={step.title} className="reveal text-center">
-                <span className="mx-auto grid size-20 place-items-center rounded-full border border-primary bg-card font-display text-3xl text-primary">
+              <li key={step.title} className="reveal">
+                <span className="grid size-12 place-items-center rounded-full border border-primary bg-card font-display text-lg text-primary">
                   {i + 1}
                 </span>
-                <h3 className="mt-6 text-2xl">{step.title}</h3>
-                <p className="mx-auto mt-3 max-w-xs leading-relaxed text-muted-foreground">
+                <h3 className="mt-4 text-lg">{step.title}</h3>
+                <p className="mt-1.5 max-w-xs text-[0.95rem] leading-relaxed text-muted-foreground">
                   {step.text}
                 </p>
               </li>
@@ -213,33 +188,24 @@ function ProductCard({
   to,
   title,
   text,
-  badge,
   visual,
 }: {
-  to: "/whatsapp-automation" | "/automation-tools" | "/juno-ai";
+  to: "/whatsapp-automation" | "/juno-ai";
   title: string;
   text: string;
-  badge?: boolean;
   visual: ReactNode;
 }) {
   return (
     <Link
       to={to}
-      className="reveal group flex flex-col rounded-3xl border bg-background p-6 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:p-7"
+      className="reveal lift flex flex-col rounded-2xl border bg-background p-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
-      <div className="flex min-h-44 flex-col justify-center" aria-hidden="true">
+      <div className="flex min-h-36 flex-col justify-center" aria-hidden="true">
         {visual}
       </div>
-      <h3 className="mt-6 flex flex-wrap items-center gap-3 text-3xl">{title}</h3>
-      {badge && <p className="mt-2 text-sm font-semibold text-primary">Coming soon</p>}
-      <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
-      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-primary">
-        See {title}
-        <ArrowRight
-          className="size-4 transition-transform group-hover:translate-x-1"
-          aria-hidden="true"
-        />
-      </span>
+      <h3 className="mt-5 text-xl">{title}</h3>
+      <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+      <span className="mt-auto pt-5 text-sm font-semibold text-primary">See {title}</span>
     </Link>
   );
 }

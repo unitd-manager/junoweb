@@ -31,10 +31,10 @@ function Contact() {
   return (
     <section className="relative isolate overflow-hidden">
       <Ribbons className="-z-10 opacity-40" />
-      <GoldRing className="-bottom-40 -left-40 -z-10 size-[26rem]" />
-      <div className="shell grid gap-12 py-14 md:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <GoldRing className="-bottom-40 -left-40 -z-10 size-80" />
+      <div className="shell grid gap-10 py-12 md:grid-cols-[1fr_1.25fr] md:py-16 lg:gap-20">
         <div>
-          <h1 className="text-[2.75rem] leading-[1.04] sm:text-6xl">
+          <h1 className="text-3xl leading-[1.15] sm:text-4xl lg:text-[2.75rem]">
             {waitlist ? (
               <>
                 Join the <Gold>waitlist.</Gold>
@@ -45,12 +45,12 @@ function Contact() {
               </>
             )}
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
             {waitlist
               ? `Leave your details and we'll contact you when ${productLabel ?? "the tool"} is ready.`
               : "Share a little about your business and the work you'd like to hand over. Prefer to talk? Call or message us."}
           </p>
-          <div className="mt-9 flex flex-col items-start gap-3">
+          <div className="mt-7 flex flex-col items-start gap-3">
             <CallButton />
             <WhatsAppButton label={`WhatsApp ${BRAND.phoneDisplay}`} />
           </div>

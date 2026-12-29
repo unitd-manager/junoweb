@@ -34,3 +34,5 @@ use the editor.
 - Site-wide layout (header, footer, skip link) lives in `src/routes/__root.tsx`; shared marketing pieces live in `src/components/site/`, page copy data in `src/content/site.ts`. Why: pages stay thin and copy is edited in one place.
 - Product visuals are coded components, not screenshots. Why: they follow the theme tokens and stay sharp at every size.
 - All enquiries and waitlist requests go through the one `submitEnquiry` server function into `contact_submissions`; the table has no public policies. Why: visitors must never read leads.
+- Hover effects come from two CSS utilities in `src/styles.css`: `lift` (shadow) and `lit` (light that follows the pointer, driven by one listener in `__root.tsx`). Why: one behaviour, no per-card JavaScript.
+- White surfaces use the `on-light` utility, which re-points the theme tokens. Why: the logo needs white, and components inside keep using the same token classes.

@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check } from "lucide-react";
 
 import { ChatSnippet } from "@/components/site/chat";
 import {
+  Bullets,
   CtaBand,
   GetStartedButton,
   Gold,
-  IconDisc,
   PageHero,
   Section,
   SectionHeading,
@@ -42,15 +41,14 @@ function WhatsAppAutomation() {
         }
         visual={
           <nav aria-label="WhatsApp automations">
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
-              {SERVICES.map(({ id, icon: Icon, short }) => (
-                <li key={id}>
+            <ul className="grid grid-cols-2 gap-x-6 rounded-2xl border bg-card/80 px-5 py-3 sm:px-7">
+              {SERVICES.map(({ id, short }) => (
+                <li key={id} className="border-b nth-last-[-n+2]:border-b-0">
                   <a
                     href={`#${id}`}
-                    className="flex h-28 flex-col justify-between rounded-2xl border bg-card/90 p-4 transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:h-36"
+                    className="block py-4 font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                   >
-                    <Icon className="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                    <span className="font-medium">{short}</span>
+                    {short}
                   </a>
                 </li>
               ))}
@@ -66,7 +64,7 @@ function WhatsAppAutomation() {
             </>
           }
         />
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {SERVICES.map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}
@@ -88,28 +86,28 @@ function ServiceCard({ service }: { service: Service }) {
   return (
     <article
       id={service.id}
-      className="reveal flex flex-col overflow-hidden rounded-3xl border bg-background"
+      className="reveal lift flex flex-col overflow-hidden rounded-2xl border bg-background"
     >
-      <div className="flex-1 p-6 md:p-8">
-        <div className="flex items-center gap-4">
-          <IconDisc icon={service.icon} />
-          <h3 className="text-2xl leading-tight md:text-[1.75rem]">{service.title}</h3>
+      <div className="flex-1 p-6">
+        <div className="flex items-center gap-3">
+          <service.icon
+            className="size-5 shrink-0 text-primary"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          <h3 className="text-xl leading-tight">{service.title}</h3>
         </div>
-        <p className="mt-5 text-lg leading-relaxed">{service.summary}</p>
-        <h4 className="mt-6 text-sm font-semibold text-primary">What it automates</h4>
-        <ul className="mt-3 grid gap-x-5 gap-y-2.5 text-muted-foreground sm:grid-cols-2">
-          {service.automates.map((item) => (
-            <li key={item} className="flex gap-2.5">
-              <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
-              {item}
-            </li>
-          ))}
-        </ul>
-        <h4 className="mt-6 text-sm font-semibold text-primary">Who it is for</h4>
-        <p className="mt-2 text-muted-foreground">{service.audience}</p>
+        <p className="mt-3 leading-relaxed">{service.summary}</p>
+        <h4 className="mt-5 text-sm font-semibold text-primary">What it automates</h4>
+        <Bullets
+          items={service.automates}
+          className="mt-2 text-[0.95rem] text-muted-foreground sm:columns-2"
+        />
+        <h4 className="mt-5 text-sm font-semibold text-primary">Who it is for</h4>
+        <p className="mt-1.5 text-[0.95rem] text-muted-foreground">{service.audience}</p>
       </div>
       <figure
-        className="border-t bg-linear-to-br from-secondary/25 to-transparent p-5 md:px-8 md:py-6"
+        className="border-t bg-linear-to-br from-secondary/25 to-transparent p-5 md:px-6"
         aria-label="Sample chat"
       >
         <ChatSnippet messages={service.sample} />

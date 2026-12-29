@@ -1,37 +1,17 @@
 import {
-  BedDouble,
-  BellRing,
   Bot,
-  Briefcase,
-  Building2,
   CalendarCheck,
-  CalendarClock,
   ChartNoAxesColumn,
-  CreditCard,
-  Dumbbell,
-  GraduationCap,
   HeartHandshake,
   IndianRupee,
-  Megaphone,
-  Scissors,
-  Shirt,
-  ShoppingBag,
   Star,
-  Stethoscope,
-  Store,
   UserPlus,
-  Users,
-  UsersRound,
-  UtensilsCrossed,
-  Wrench,
   Tag,
   type LucideIcon,
 } from "lucide-react";
 
 export const BRAND = {
   name: "United Technologies",
-  nameTop: "United",
-  nameBottom: "Technologies",
   tagline: "Smart software for modern businesses",
   phoneDisplay: "+91 78455 17357",
   phoneHref: "tel:+917845517357",
@@ -43,30 +23,53 @@ export const PRODUCT_LINKS = [
     to: "/whatsapp-automation",
     label: "WhatsApp Automation",
     blurb: "Replies, bookings and reminders on WhatsApp",
+    soon: false,
+  },
+  {
+    to: "/juno-ai",
+    label: "Juno AI",
+    blurb: "Bookings, staff and sales in one app",
+    soon: false,
+  },
+  {
+    to: "/sales-pipeline",
+    label: "AI-Powered Sales Pipeline",
+    blurb: "From first prospect to booked meeting",
+    soon: true,
+  },
+  {
+    to: "/seo-audit",
+    label: "SEO Audit and Keywords",
+    blurb: "Find what holds your website back",
+    soon: true,
+  },
+  {
+    to: "/social-engagement",
+    label: "Social Media Engagement",
+    blurb: "Automatic replies to comments and DMs",
+    soon: true,
   },
   {
     to: "/automation-tools",
-    label: "Automation Tools",
-    blurb: "Sales, SEO, social and team work. Coming soon",
+    label: "Task and Team Workflow",
+    blurb: "Plan, assign and track your team's work",
+    soon: true,
   },
-  { to: "/juno-ai", label: "Juno AI", blurb: "Bookings, staff and sales in one app" },
 ] as const;
 
-export type IconItem = { icon: LucideIcon; label: string };
-
-export const INDUSTRIES: IconItem[] = [
-  { icon: Store, label: "Kirana stores" },
-  { icon: Scissors, label: "Salons" },
-  { icon: Shirt, label: "Boutiques" },
-  { icon: Stethoscope, label: "Clinics" },
-  { icon: GraduationCap, label: "Tuition centres" },
-  { icon: Dumbbell, label: "Gyms" },
-  { icon: BedDouble, label: "PG owners" },
-  { icon: UtensilsCrossed, label: "Restaurants" },
-  { icon: ShoppingBag, label: "Shops" },
-  { icon: Building2, label: "Real estate agents" },
-  { icon: Briefcase, label: "Consultants" },
-  { icon: Wrench, label: "Service businesses" },
+export const INDUSTRIES = [
+  "Kirana stores",
+  "Salons",
+  "Boutiques",
+  "Clinics",
+  "Tuition centres",
+  "Gyms",
+  "PG owners",
+  "Restaurants",
+  "Shops",
+  "Real estate agents",
+  "Consultants",
+  "Service businesses",
 ];
 
 export type SampleMessage = { from: "customer" | "business"; text: string };
@@ -212,29 +215,25 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const JUNO_FEATURES: (IconItem & { text: string })[] = [
+export const JUNO_FEATURES: { label: string; text: string }[] = [
   {
-    icon: CalendarCheck,
     label: "Online booking",
     text: "Customers pick a time themselves, day or night.",
   },
   {
-    icon: CalendarClock,
     label: "Appointment scheduling",
     text: "One calendar for every chair, room and service.",
   },
   {
-    icon: Users,
     label: "Customer management",
     text: "Visits, preferences and notes in one place.",
   },
-  { icon: UsersRound, label: "Staff scheduling", text: "See who is working and who is free." },
+  { label: "Staff scheduling", text: "See who is working and who is free." },
   {
-    icon: BellRing,
     label: "Automated reminders",
     text: "Customers hear from you before their visit.",
   },
-  { icon: CreditCard, label: "POS", text: "Bill the customer as soon as the service is done." },
-  { icon: Star, label: "Memberships", text: "Sell packages and keep track of what is left." },
-  { icon: Megaphone, label: "Marketing", text: "Bring customers back with timely offers." },
+  { label: "POS", text: "Bill the customer as soon as the service is done." },
+  { label: "Memberships", text: "Sell packages and keep track of what is left." },
+  { label: "Marketing", text: "Bring customers back with timely offers." },
 ];

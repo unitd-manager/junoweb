@@ -22,9 +22,9 @@ import { BRAND, PRODUCT_LINKS } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const navLink =
-  "inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-[0.95rem] font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:text-primary";
+  "inline-flex h-11 items-center gap-1.5 border-b-2 border-transparent text-[0.95rem] font-medium transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:border-primary";
 const mobileLink =
-  "block rounded-lg px-3 py-3 font-display text-2xl focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:text-primary";
+  "block border-l-2 border-transparent px-3 py-2.5 text-lg font-medium focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:border-primary";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -33,23 +33,26 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-lg">
-      <div className="shell flex h-18 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 on-light border-b">
+      <div className="shell flex h-20 items-center justify-between gap-4">
         <Link
           to="/"
           aria-label={`${BRAND.name}, home`}
           className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <Logo />
+          <Logo className="h-15 md:h-17" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           <Link to="/" className={navLink} activeOptions={{ exact: true }}>
             Home
           </Link>
+          <Link to="/about" className={navLink}>
+            About Us
+          </Link>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
-              className={cn(navLink, "group cursor-pointer", onProduct && "text-primary")}
+              className={cn(navLink, "group cursor-pointer", onProduct && "border-primary")}
             >
               Products
               <ChevronDown
@@ -57,11 +60,26 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="center" sideOffset={10} className="w-80 rounded-2xl p-2">
+            <DropdownMenuContent
+              align="center"
+              sideOffset={10}
+              className="on-light w-84 rounded-xl p-1.5"
+            >
               {PRODUCT_LINKS.map((link) => (
-                <DropdownMenuItem key={link.to} asChild className="cursor-pointer rounded-xl p-3">
-                  <Link to={link.to} className="flex flex-col items-start gap-1">
-                    <span className="text-base font-semibold">{link.label}</span>
+                <DropdownMenuItem
+                  key={link.to}
+                  asChild
+                  className="cursor-pointer rounded-lg px-3 py-2.5"
+                >
+                  <Link to={link.to} className="flex flex-col items-start gap-0.5">
+                    <span className="flex w-full items-baseline justify-between gap-3 text-[0.95rem] font-semibold">
+                      {link.label}
+                      {link.soon && (
+                        <span className="shrink-0 text-xs font-medium text-muted-foreground">
+                          Coming soon
+                        </span>
+                      )}
+                    </span>
                     <span className="text-sm text-muted-foreground">{link.blurb}</span>
                   </Link>
                 </DropdownMenuItem>
@@ -83,7 +101,7 @@ export function SiteHeader() {
                 <Menu className="size-6!" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full overflow-y-auto bg-background sm:max-w-sm">
+            <SheetContent className="on-light w-full overflow-y-auto sm:max-w-sm">
               <SheetHeader className="text-left">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Pages on this website</SheetDescription>
@@ -92,15 +110,18 @@ export function SiteHeader() {
                 <Link to="/" onClick={close} className={mobileLink} activeOptions={{ exact: true }}>
                   Home
                 </Link>
-                <p className="mt-4 px-3 text-sm text-muted-foreground">Products</p>
+                <Link to="/about" onClick={close} className={mobileLink}>
+                  About Us
+                </Link>
+                <Link to="/contact" onClick={close} className={mobileLink}>
+                  Contact
+                </Link>
+                <p className="mt-4 mb-1 px-3 text-sm text-muted-foreground">Products</p>
                 {PRODUCT_LINKS.map((link) => (
                   <Link key={link.to} to={link.to} onClick={close} className={mobileLink}>
                     {link.label}
                   </Link>
                 ))}
-                <Link to="/contact" onClick={close} className={cn(mobileLink, "mt-4")}>
-                  Contact
-                </Link>
                 <Button asChild size="lg" className="mt-8 w-full">
                   <Link to="/contact" onClick={close}>
                     Get Started

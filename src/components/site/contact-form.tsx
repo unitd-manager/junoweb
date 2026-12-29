@@ -26,8 +26,8 @@ import { BRAND, INDUSTRIES } from "@/content/site";
 import { enquirySchema, PRODUCTS, type Enquiry } from "@/lib/enquiry";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 
-const field = "h-12 rounded-xl bg-background px-4 text-base md:text-base";
-const BUSINESS_TYPES = [...INDUSTRIES.map((industry) => industry.label), "Other"];
+const field = "h-12 rounded-lg bg-background px-4 text-base md:text-base";
+const BUSINESS_TYPES = [...INDUSTRIES, "Other"];
 const PRODUCT_OPTIONS = PRODUCTS.map((product) => ({ value: product.id, label: product.label }));
 
 export function ContactForm({ product, kind }: { product: string; kind: Enquiry["kind"] }) {
@@ -56,15 +56,15 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
     return (
       <div
         role="status"
-        className="flex min-h-96 flex-col items-center justify-center rounded-3xl border bg-card p-8 text-center"
+        className="flex min-h-96 flex-col items-center justify-center rounded-2xl border bg-card p-8 text-center"
       >
         <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
           <Check className="size-7" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 text-4xl">
+        <h2 className="mt-5 text-2xl">
           {kind === "waitlist" ? "You're on the list" : "Message sent"}
         </h2>
-        <p className="mt-3 max-w-sm text-lg text-muted-foreground">
+        <p className="mt-3 max-w-sm text-muted-foreground">
           Thank you. We have your details and will contact you on the number you gave.
         </p>
       </div>
@@ -78,7 +78,7 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
         onSubmit={form.handleSubmit((data) => {
           if (!mutation.isPending) mutation.mutate(data);
         })}
-        className="relative grid gap-5 rounded-3xl border bg-card p-6 sm:grid-cols-2 md:p-9"
+        className="relative grid gap-5 rounded-2xl border bg-card p-6 sm:grid-cols-2 md:p-9"
       >
         <FormField
           control={form.control}
@@ -154,7 +154,7 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
               <FormControl>
                 <Textarea
                   rows={5}
-                  className="rounded-xl bg-background px-4 py-3 text-base md:text-base"
+                  className="rounded-lg bg-background px-4 py-3 text-base md:text-base"
                   {...input}
                 />
               </FormControl>

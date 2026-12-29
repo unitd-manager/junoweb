@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -136,6 +136,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Moves the soft light on ".lit" cards to wherever the pointer is.
+  useEffect(() => {
+    const follow = (event: PointerEvent) => {
+      const card =
+        event.target instanceof Element ? event.target.closest<HTMLElement>(".lit") : null;
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--light-x", `${event.clientX - box.left}px`);
+      card.style.setProperty("--light-y", `${event.clientY - box.top}px`);
+    };
+    document.addEventListener("pointermove", follow, { passive: true });
+    return () => document.removeEventListener("pointermove", follow);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

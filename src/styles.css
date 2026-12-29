@@ -126,7 +126,7 @@
   }
 
   html {
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 7rem;
   }
 
   body {
@@ -172,6 +172,77 @@
     color-mix(in oklab, var(--secondary) 60%, transparent),
     transparent
   );
+}
+
+/* White surface that suits the owner's logo: the header, its menus and the logo plate. */
+@utility on-light {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2003 0.0103 303.61);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2003 0.0103 303.61);
+  --muted-foreground: oklch(0.44 0.03 306);
+  --accent: oklch(0.955 0.01 307);
+  --accent-foreground: oklch(0.2003 0.0103 303.61);
+  --border: oklch(0.9 0.012 307);
+  --ring: oklch(0.4931 0.0606 308.31);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Hover shadow: the card rises. */
+@utility lift {
+  transition:
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      border-color: var(--lilac);
+      box-shadow:
+        0 22px 44px -18px oklch(0 0 0 / 75%),
+        0 10px 40px -14px color-mix(in oklab, var(--secondary) 85%, transparent);
+    }
+  }
+}
+
+/* Hover light: a soft gold glow follows the pointer. */
+@utility lit {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      17rem circle at var(--light-x, 50%) var(--light-y, 0%),
+      color-mix(in oklab, var(--primary) 17%, transparent),
+      transparent 70%
+    );
+  }
+  @media (hover: hover) {
+    &:hover {
+      border-color: color-mix(in oklab, var(--primary) 60%, transparent);
+    }
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+}
+
+@utility gauge-fill {
+  animation: gauge 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes gauge {
+  from {
+    stroke-dashoffset: 100;
+  }
 }
 
 /* Chat bubbles arrive one by one. Each sets --d, its delay. */
@@ -244,7 +315,12 @@
 @media (prefers-reduced-motion: reduce) {
   .chat-in,
   .chat-typing,
-  .drift {
+  .drift,
+  .gauge-fill {
     animation: none;
+  }
+
+  .lift {
+    transition: none;
   }
 }

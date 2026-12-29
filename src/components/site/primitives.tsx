@@ -1,6 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import type { LucideIcon } from "lucide-react";
-import { ArrowRight, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { WhatsAppIcon } from "@/components/site/brand";
@@ -64,7 +62,7 @@ type SectionProps = {
 export function Section({ id, tone = "base", className, children }: SectionProps) {
   if (tone === "base") {
     return (
-      <section id={id} className={cn("relative py-20 md:py-28", className)}>
+      <section id={id} className={cn("relative py-14 md:py-20", className)}>
         <div className="shell relative">{children}</div>
       </section>
     );
@@ -72,7 +70,7 @@ export function Section({ id, tone = "base", className, children }: SectionProps
   return (
     <section id={id} className={cn("relative", className)}>
       <Curve />
-      <div className="-my-px bg-card py-12 md:py-20">
+      <div className="-my-px bg-card py-8 md:py-12">
         <div className="shell relative">{children}</div>
       </div>
       <Curve className="rotate-180" />
@@ -86,7 +84,7 @@ function Curve({ className }: { className?: string }) {
       viewBox="0 0 1440 90"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={cn("block h-10 w-full md:h-20", className)}
+      className={cn("block h-8 w-full md:h-14", className)}
     >
       <path d="M0 90V62C260 6 520 0 780 34s460 34 660-20V90Z" className="fill-card" />
     </svg>
@@ -104,31 +102,33 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("reveal max-w-2xl", className)}>
-      <h2 className="text-4xl leading-[1.1] md:text-5xl">{title}</h2>
-      {text && <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{text}</p>}
+      <h2 className="text-2xl leading-tight md:text-3xl">{title}</h2>
+      {text && <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>}
     </div>
   );
 }
 
-export function IconDisc({ icon: Icon, className }: { icon: LucideIcon; className?: string }) {
+/** Plain list with small gold markers. */
+export function Bullets({ items, className }: { items: string[]; className?: string }) {
   return (
-    <span
-      className={cn(
-        "grid size-12 shrink-0 place-items-center rounded-full border border-primary/50 bg-background text-primary",
-        className,
-      )}
-    >
-      <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
-    </span>
+    <ul className={cn("list-disc space-y-2 pl-5 marker:text-primary", className)}>
+      {items.map((item) => (
+        <li key={item} className="pl-1">
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function PageHero({
+  badge,
   title,
   text,
   actions,
   visual,
 }: {
+  badge?: ReactNode;
   title: ReactNode;
   text: string;
   actions?: ReactNode;
@@ -138,13 +138,12 @@ export function PageHero({
     <section className="relative isolate overflow-hidden">
       <Ribbons className="-z-10 [mask-image:linear-gradient(to_right,transparent_40%,black_70%)] opacity-70 max-lg:opacity-25" />
       <div className="glow -top-40 right-[-10%] -z-10 size-[44rem]" />
-      <div className="shell grid items-center gap-14 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+      <div className="shell grid items-center gap-12 pt-12 pb-14 md:grid-cols-[1.1fr_1fr] md:gap-10 md:pt-16 md:pb-20 lg:gap-16">
         <div>
-          <h1 className="text-[2.75rem] leading-[1.04] sm:text-6xl xl:text-7xl">{title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            {text}
-          </p>
-          {actions && <div className="mt-9 flex flex-wrap gap-3">{actions}</div>}
+          {badge && <div className="mb-4">{badge}</div>}
+          <h1 className="text-3xl leading-[1.15] sm:text-4xl lg:text-[2.75rem]">{title}</h1>
+          <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground lg:text-lg">{text}</p>
+          {actions && <div className="mt-7 flex flex-wrap gap-3">{actions}</div>}
         </div>
         <div className="min-w-0">{visual}</div>
       </div>
@@ -155,10 +154,7 @@ export function PageHero({
 export function GetStartedButton({ label = "Get Started" }: { label?: string }) {
   return (
     <Button asChild size="lg">
-      <Link to="/contact">
-        {label}
-        <ArrowRight aria-hidden="true" />
-      </Link>
+      <Link to="/contact">{label}</Link>
     </Button>
   );
 }
@@ -177,10 +173,7 @@ export function WhatsAppButton({ label = "Chat on WhatsApp" }: { label?: string 
 export function CallButton() {
   return (
     <Button asChild size="lg" variant="outline">
-      <a href={BRAND.phoneHref}>
-        <Phone aria-hidden="true" />
-        Call {BRAND.phoneDisplay}
-      </a>
+      <a href={BRAND.phoneHref}>Call {BRAND.phoneDisplay}</a>
     </Button>
   );
 }
@@ -195,13 +188,13 @@ export function CtaBand({
   children?: ReactNode;
 }) {
   return (
-    <section className="shell py-16 md:py-24">
-      <div className="reveal relative isolate overflow-hidden rounded-[2rem] border bg-linear-to-br from-secondary via-raised to-card px-6 py-14 md:px-16 md:py-20">
+    <section className="shell py-12 md:py-16">
+      <div className="reveal relative isolate overflow-hidden rounded-2xl border bg-linear-to-br from-secondary via-raised to-card px-6 py-10 md:px-12 md:py-14">
         <Ribbons className="-z-10 [mask-image:linear-gradient(to_right,transparent_35%,black_75%)] opacity-60" />
-        <GoldRing className="-right-16 -bottom-24 -z-10 hidden size-96 md:block" />
-        <h2 className="max-w-2xl text-4xl leading-[1.08] md:text-6xl">{title}</h2>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed">{text}</p>
-        <div className="mt-9 flex flex-wrap gap-3">
+        <GoldRing className="-right-16 -bottom-24 -z-10 hidden size-72 md:block" />
+        <h2 className="max-w-2xl text-2xl leading-tight md:text-[2.125rem]">{title}</h2>
+        <p className="mt-3 max-w-lg leading-relaxed">{text}</p>
+        <div className="mt-7 flex flex-wrap gap-3">
           {children ?? (
             <>
               <GetStartedButton />
