@@ -34,8 +34,8 @@ function Contact() {
             Talk to us about <Gold>Juno AI.</Gold>
           </h1>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            Share a little about your business and we'll help you choose a plan and get started. Prefer to talk? Call or message us. is ready.`
-              : "Share a little about your business and the work you'd like to hand over. Prefer to talk? Call or message us."}
+            Share a little about your business and we'll help you choose a plan and get started.
+            Prefer to talk? Call or message us.
           </p>
           <div className="mt-7 flex flex-col items-start gap-3">
             <CallButton />
