@@ -12,3 +12,9 @@
 - [x] Separate pages: /sales-pipeline, /seo-audit, /social-engagement; Task and Team Workflow stays at /automation-tools
 - [x] About Us page from the owner's screenshot
 - [x] Company email info@unitdtechnologies.com in the footer and Contact page
+
+## Third round
+- [ ] Juno AI is the only product: About, Features and Pricing pages in one menu; other product pages removed
+- [ ] Pricing page from the owner's Juno Package sheet
+- [ ] More professional type
+- [ ] Logo without its own white box

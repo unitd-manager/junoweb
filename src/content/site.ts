@@ -1,15 +1,3 @@
-import {
-  Bot,
-  CalendarCheck,
-  ChartNoAxesColumn,
-  HeartHandshake,
-  IndianRupee,
-  Star,
-  UserPlus,
-  Tag,
-  type LucideIcon,
-} from "lucide-react";
-
 export const BRAND = {
   name: "United Technologies",
   tagline: "Smart software for modern businesses",
@@ -20,222 +8,183 @@ export const BRAND = {
   whatsappHref: "https://wa.me/917845517357",
 } as const;
 
-export const PRODUCT_LINKS = [
-  {
-    to: "/whatsapp-automation",
-    label: "WhatsApp Automation",
-    blurb: "Replies, bookings and reminders on WhatsApp",
-    soon: false,
-  },
-  {
-    to: "/juno-ai",
-    label: "Juno AI",
-    blurb: "Bookings, staff and sales in one app",
-    soon: false,
-  },
-  {
-    to: "/sales-pipeline",
-    label: "AI-Powered Sales Pipeline",
-    blurb: "From first prospect to booked meeting",
-    soon: true,
-  },
-  {
-    to: "/seo-audit",
-    label: "SEO Audit and Keywords",
-    blurb: "Find what holds your website back",
-    soon: true,
-  },
-  {
-    to: "/social-engagement",
-    label: "Social Media Engagement",
-    blurb: "Automatic replies to comments and DMs",
-    soon: true,
-  },
-  {
-    to: "/automation-tools",
-    label: "Task and Team Workflow",
-    blurb: "Plan, assign and track your team's work",
-    soon: true,
-  },
+export const JUNO_LINKS = [
+  { to: "/juno-ai", label: "About Juno AI", blurb: "What it does and who it is for" },
+  { to: "/features", label: "Features", blurb: "Bookings, staff, clients and billing" },
+  { to: "/pricing", label: "Pricing", blurb: "Starter and Pro plans compared" },
 ] as const;
 
+/** Business types offered in the contact form. */
 export const INDUSTRIES = [
-  "Kirana stores",
   "Salons",
-  "Boutiques",
   "Clinics",
   "Tuition centres",
   "Gyms",
-  "PG owners",
+  "Studios",
+  "Boutiques",
   "Restaurants",
   "Shops",
+  "Kirana stores",
+  "PG owners",
   "Real estate agents",
   "Consultants",
   "Service businesses",
 ];
 
-export type SampleMessage = { from: "customer" | "business"; text: string };
+export type FeatureId =
+  "booking" | "appointments" | "staff" | "inquiries" | "clients" | "pos" | "campaigns";
 
-export type Service = {
-  id: string;
-  icon: LucideIcon;
-  short: string;
+export type Feature = {
+  id: FeatureId;
   title: string;
-  summary: string;
-  automates: string[];
-  audience: string;
-  sample: SampleMessage[];
+  short: string;
+  text: string;
+  starter: string;
+  pro: string;
 };
 
-export const SERVICES: Service[] = [
+/** Plan notes repeat the owner's package sheet. */
+export const FEATURES: Feature[] = [
   {
-    id: "business-assistant",
-    icon: Bot,
-    short: "Assistant",
-    title: "WhatsApp Business Assistant",
-    summary: "Answers the questions you type out ten times a day.",
-    automates: [
-      "Customer FAQs",
-      "Business timings and location",
-      "Pricing and service details",
-      "Automatic replies",
-    ],
-    audience: "Kirana stores, salons, boutiques",
-    sample: [
-      { from: "customer", text: "Are you open on Sunday?" },
-      { from: "business", text: "Yes, 9 AM to 1 PM on Sundays. Shall I send our location?" },
-    ],
+    id: "booking",
+    title: "Online booking and calendar",
+    short: "Customers choose a free time and it lands in your calendar.",
+    text: "Customers pick a service and a free time themselves, at any hour. The booking goes straight into your calendar, so nobody has to write it down.",
+    starter: "Included",
+    pro: "Included",
   },
   {
     id: "appointments",
-    icon: CalendarCheck,
-    short: "Appointments",
-    title: "Smart Appointment Automation",
-    summary: "Fills your calendar and keeps people from forgetting.",
-    automates: ["Booking confirmations", "Appointment reminders", "Rescheduling"],
-    audience: "Clinics, salons, tuition centres",
-    sample: [
-      { from: "business", text: "Reminder: your visit is tomorrow at 10:30 AM." },
-      { from: "customer", text: "Can we move it to 12?" },
-      { from: "business", text: "Done. See you tomorrow at 12:00 PM." },
-    ],
+    title: "Appointments",
+    short: "The whole day in view, with reminders sent for you.",
+    text: "See who is coming, for what, and with whom. Each customer gets a confirmation, then a reminder 24 hours and 2 hours before the visit.",
+    starter: "Confirmation, 24-hour and 2-hour reminders",
+    pro: "Same, plus custom sequences",
   },
   {
-    id: "payment-reminder",
-    icon: IndianRupee,
-    short: "Payments",
-    title: "Smart Payment Reminder",
-    summary: "Asks for the money politely, and on time, so you don't have to.",
-    automates: ["Due date tracking", "Automatic reminders", "Payment status updates"],
-    audience: "Tuition centres, gyms, PG owners",
-    sample: [
-      { from: "business", text: "Hi Arjun, your July fee of ₹1,500 is due on Friday." },
-      { from: "customer", text: "Paid just now" },
-      { from: "business", text: "Received, thank you. Your fee is marked as paid." },
-    ],
+    id: "staff",
+    title: "Staff scheduling",
+    short: "Know who is working and who is free.",
+    text: "Set working hours for each person and see the week at a glance, so bookings go to someone who is actually there.",
+    starter: "Basic, up to 5 staff",
+    pro: "Advanced with shift management, up to 15 staff",
   },
   {
-    id: "reviews",
-    icon: Star,
-    short: "Reviews",
-    title: "Customer Review Automation",
-    summary: "Asks for a review while the good experience is still fresh.",
-    automates: ["Review requests sent after a service is completed"],
-    audience: "Restaurants, salons, shops",
-    sample: [
-      {
-        from: "business",
-        text: "Thank you for dining with us today. Would you leave us a short review?",
-      },
-      { from: "customer", text: "Sure, send me the link" },
-    ],
+    id: "inquiries",
+    title: "Inquiries",
+    short: "Every question in one list until it is answered.",
+    text: "Keep new questions together, see which ones are still waiting, and turn the ready ones into bookings.",
+    starter: "Single WhatsApp number",
+    pro: "Team inbox with shared WhatsApp",
   },
   {
-    id: "offers",
-    icon: Tag,
-    short: "Offers",
-    title: "WhatsApp Offer Automation",
-    summary: "Sends the right offer to the right customer, not one blast to everyone.",
-    automates: ["Festival offers", "Customer-specific offers", "Repeat customer campaigns"],
-    audience: "Shops, boutiques, restaurants",
-    sample: [
-      { from: "business", text: "Our Diwali collection is in. Your early preview starts today." },
-      { from: "customer", text: "Please keep the maroon saree for me" },
-    ],
+    id: "clients",
+    title: "Client contacts",
+    short: "Contact details and past visits, side by side.",
+    text: "Each client has one record with their contact details and visits. Your team can greet a regular like a regular, whoever is at the desk.",
+    starter: "Customer records",
+    pro: "Customer records with advanced tags and notes",
   },
   {
-    id: "leads",
-    icon: UserPlus,
-    short: "Leads",
-    title: "Lead Follow-up Automation",
-    summary: "Picks up every enquiry and keeps following up until they answer.",
-    automates: ["Leads captured from Instagram, website and Facebook", "Automatic follow-ups"],
-    audience: "Real estate agents, consultants, service businesses",
-    sample: [
-      {
-        from: "business",
-        text: "Hi Meera, you asked about the 2 BHK on our Instagram. Would you like to visit this week?",
-      },
-      { from: "customer", text: "Yes, Thursday evening works" },
-    ],
+    id: "pos",
+    title: "Orders and POS",
+    short: "Bill the visit as soon as it is done.",
+    text: "Add services and products to one order, take the payment and close the bill at the counter.",
+    starter: "Optional add-on, ₹199 per month",
+    pro: "Included",
   },
   {
-    id: "retention",
-    icon: HeartHandshake,
-    short: "Retention",
-    title: "Customer Retention Automation",
-    summary: "Notices who has gone quiet and gives them a reason to return.",
-    automates: ["Last visit tracking", "Inactive customer follow-ups", "Birthday offers"],
-    audience: "Salons, gyms, boutiques",
-    sample: [
-      {
-        from: "business",
-        text: "Happy birthday, Kavya! There's a little something waiting for you this week.",
-      },
-      { from: "customer", text: "So sweet! Booking for Saturday" },
-    ],
-  },
-  {
-    id: "daily-report",
-    icon: ChartNoAxesColumn,
-    short: "Daily report",
-    title: "Daily Business Report Automation",
-    summary: "Sends your day's numbers to your phone when you close up.",
-    automates: [
-      "Daily sales summary",
-      "Expense tracking",
-      "Collection reports",
-      "Pending payment summaries",
-    ],
-    audience: "Any owner who wants the day's numbers without opening a notebook",
-    sample: [
-      {
-        from: "business",
-        text: "Today's report\nSales ₹12,400\nExpenses ₹3,150\nCollected ₹10,900\nPending ₹1,500",
-      },
-    ],
+    id: "campaigns",
+    title: "Marketing campaigns",
+    short: "Give past customers a reason to come back.",
+    text: "Send offers, birthday wishes and win-back messages to the customers they suit.",
+    starter: "Manual only",
+    pro: "Broadcast and segments",
   },
 ];
 
-export const JUNO_FEATURES: { label: string; text: string }[] = [
+export type Billing = "monthly" | "yearly";
+
+export const PLANS = [
   {
-    label: "Online booking",
-    text: "Customers pick a time themselves, day or night.",
+    id: "juno-starter",
+    name: "Starter",
+    bestFor: "Small salons, single-chair businesses, tuition centres and small gyms",
+    price: { monthly: "₹499", yearly: "₹4,999" },
+    highlights: [
+      "1 location, up to 5 staff",
+      "Online booking and calendar",
+      "600 WhatsApp messages per month",
+      "Confirmation, 24-hour and 2-hour reminders",
+      "Google review requests",
+      "Email and WhatsApp support",
+    ],
   },
   {
-    label: "Appointment scheduling",
-    text: "One calendar for every chair, room and service.",
+    id: "juno-pro",
+    name: "Pro",
+    bestFor: "Growing salons, multi-staff and multi-service centres",
+    price: { monthly: "₹999", yearly: "₹9,999" },
+    highlights: [
+      "1 location, up to 15 staff",
+      "POS and billing included",
+      "1,500 WhatsApp messages per month",
+      "Offers, birthday wishes and win-back messages",
+      "Team inbox with shared WhatsApp",
+      "Priority support and an onboarding call",
+    ],
+  },
+] as const;
+
+/** Rows from the owner's "Juno Package" sheet: feature, Starter, Pro. */
+export const COMPARISON: { group: string; rows: [string, string, string][] }[] = [
+  {
+    group: "Plan",
+    rows: [
+      [
+        "Best for",
+        "Small salons, single-chair, tuition, small gym",
+        "Growing salons, multi-staff, multi-service centres",
+      ],
+      ["Locations", "1", "1 (extra location +₹399/month)"],
+      ["Staff", "Up to 5", "Up to 15"],
+    ],
   },
   {
-    label: "Customer management",
-    text: "Visits, preferences and notes in one place.",
+    group: "Bookings and clients",
+    rows: [
+      ["Online booking and calendar", "Yes", "Yes"],
+      ["Customer CRM", "Yes", "Yes, with advanced tags and notes"],
+      ["Staff scheduling", "Basic", "Advanced, with shift management"],
+      [
+        "Automated reminders",
+        "Confirmation, 24-hour and 2-hour reminder",
+        "Same, plus custom sequences",
+      ],
+    ],
   },
-  { label: "Staff scheduling", text: "See who is working and who is free." },
   {
-    label: "Automated reminders",
-    text: "Customers hear from you before their visit.",
+    group: "WhatsApp and reviews",
+    rows: [
+      ["WhatsApp credits included", "600 messages/month", "1,500 messages/month"],
+      [
+        "WhatsApp message types",
+        "Utility only (reminders, confirmation, review request)",
+        "Utility and limited marketing (offers, birthday, win-back)",
+      ],
+      ["Google review request", "Yes", "Yes, with automated follow-up"],
+      ["Birthday and festival wishes", "No (or charged extra)", "Yes (included in credits)"],
+      ["Team inbox, shared WhatsApp", "No (single number)", "Yes"],
+    ],
   },
-  { label: "POS", text: "Bill the customer as soon as the service is done." },
-  { label: "Memberships", text: "Sell packages and keep track of what is left." },
-  { label: "Marketing", text: "Bring customers back with timely offers." },
+  {
+    group: "Sales and growth",
+    rows: [
+      ["POS and billing software", "Optional add-on, ₹199/month", "Included"],
+      ["Memberships and packages", "Basic", "Full (expiry reminders and renewal offers)"],
+      ["Marketing campaigns", "Manual only", "Broadcast and segments"],
+      ["n8n automations", "Core 4–5 flows", "All flows and custom"],
+    ],
+  },
+  { group: "Help", rows: [["Support", "Email and WhatsApp", "Priority and onboarding call"]] },
 ];

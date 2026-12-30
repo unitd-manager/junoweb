@@ -1,37 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { ReminderChat } from "@/components/site/chat";
 import { JunoPhone } from "@/components/site/juno-phone";
 import {
-  Bullets,
   CtaBand,
-  GoldRing,
+  GetStartedButton,
   Gold,
   PageHero,
   Section,
   SectionHeading,
 } from "@/components/site/primitives";
 import { Button } from "@/components/ui/button";
-import { JUNO_FEATURES } from "@/content/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/juno-ai")({
   head: () =>
     seo(
-      "Juno AI Booking App for Salons and Clinics | ₹499 per month",
-      "Juno AI keeps bookings, schedules, customers and sales in one app for salons, clinics and studios. ₹499 per month, no hidden charges.",
+      "About Juno AI, the Smart Booking Assistant | United Technologies",
+      "Juno AI brings bookings, staff schedules, clients and sales together for salons, clinics, studios, tuition centres and gyms in India.",
     ),
   component: JunoAi,
 });
 
-function JunoButton() {
-  return (
-    <Button asChild size="lg">
-      <Link to="/contact" search={{ product: "juno-ai" }}>
-        Get Juno AI
-      </Link>
-    </Button>
-  );
-}
+const AUDIENCE = [
+  ["Salons and studios", "Fill every chair and keep each stylist's day in order."],
+  ["Clinics", "Keep the appointment book tidy and remind patients before each visit."],
+  ["Tuition centres", "Organise sessions, tutors and student contacts in one place."],
+  ["Gyms", "Look after memberships, trainers and bookings together."],
+];
 
 function JunoAi() {
   return (
@@ -45,63 +41,44 @@ function JunoAi() {
         text="Bookings, schedules, customers and sales in one app for salons, clinics, studios and more."
         actions={
           <>
-            <JunoButton />
+            <GetStartedButton label="Get Juno AI" />
             <Button asChild size="lg" variant="outline">
-              <a href="#pricing">See the price</a>
+              <Link to="/pricing">See pricing</Link>
             </Button>
           </>
         }
         visual={<JunoPhone />}
       />
       <Section tone="raised">
-        <SectionHeading
-          title={
-            <>
-              Everything at the front desk, <Gold>in your pocket</Gold>
-            </>
-          }
-        />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {JUNO_FEATURES.map((feature) => (
-            <li key={feature.label} className="reveal lit rounded-xl border bg-background p-5">
-              <h3 className="text-lg">{feature.label}</h3>
-              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                {feature.text}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <Section id="pricing">
-        <div className="reveal relative isolate mx-auto max-w-4xl overflow-hidden rounded-2xl border border-primary/60 bg-card">
-          <div className="glow -top-40 -left-32 -z-10 size-[34rem]" />
-          <GoldRing className="-top-28 -right-20 -z-10 hidden size-56 md:block" />
-          <div className="grid items-center gap-10 p-6 md:grid-cols-2 md:p-10">
-            <div>
-              <h2 className="text-2xl md:text-3xl">One plan, one price</h2>
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-                <span className="text-5xl font-semibold tracking-tight text-primary">₹499</span>
-                <span>per month</span>
-              </p>
-              <p className="mt-2">No hidden charges.</p>
-              <div className="mt-6">
-                <JunoButton />
-              </div>
-            </div>
-            <Bullets
-              items={JUNO_FEATURES.map((feature) => feature.label)}
-              className="gap-x-8 sm:columns-2 md:columns-1"
+        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeading
+              title="One booking, and the messages are handled"
+              text="Juno AI confirms the visit on WhatsApp, reminds the customer 24 hours and 2 hours before, and asks for a Google review afterwards. Your team doesn't have to type any of it."
             />
+            <Button asChild variant="outline" className="mt-6">
+              <Link to="/features">See all features</Link>
+            </Button>
           </div>
+          <ReminderChat />
         </div>
       </Section>
+      <Section>
+        <SectionHeading title="For businesses that run on appointments" />
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+          {AUDIENCE.map(([name, text]) => (
+            <div key={name} className="reveal lit rounded-xl border bg-card p-6">
+              <dt className="text-lg font-semibold">{name}</dt>
+              <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                {text}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
       <CtaBand
-        title={
-          <>
-            Let Juno <Gold>pick up the bookings.</Gold>
-          </>
-        }
-        text="Tell us about your salon, clinic or studio and we'll help you get set up."
+        title="Let Juno AI look after the bookings"
+        text="Tell us about your business and we'll help you choose a plan and get set up."
       />
     </>
   );

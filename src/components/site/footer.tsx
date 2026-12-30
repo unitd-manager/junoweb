@@ -1,25 +1,23 @@
 import { Link } from "@tanstack/react-router";
 
 import { Logo } from "@/components/site/brand";
-import { BRAND, PRODUCT_LINKS } from "@/content/site";
+import { BRAND, JUNO_LINKS } from "@/content/site";
 
 const footerLink =
   "inline-flex min-h-10 items-center text-[0.95rem] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="shell grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 md:grid-cols-[1.5fr_1.6fr_1fr_1.2fr]">
+    <footer className="on-lilac">
+      <div className="shell grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
-          <div className="on-light w-fit rounded-xl px-4 py-3">
-            <Logo className="h-20" />
-          </div>
+          <Logo className="h-20" />
           <p className="mt-4 max-w-60 text-[0.95rem] text-muted-foreground">{BRAND.tagline}</p>
         </div>
-        <nav aria-label="Products">
-          <h2 className="text-lg">Products</h2>
+        <nav aria-label="Juno AI">
+          <h2 className="text-lg">Juno AI</h2>
           <ul className="mt-2">
-            {PRODUCT_LINKS.map((link) => (
+            {JUNO_LINKS.map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className={footerLink}>
                   {link.label}

@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { enquirySchema } from "@/lib/enquiry";
 
 const valid = {
-  kind: "enquiry",
   name: "Priya",
   businessName: "",
   phone: "+91 78455 17357",
@@ -18,12 +17,16 @@ describe("enquiry form rules", () => {
     expect(enquirySchema.safeParse(valid).success).toBe(true);
   });
 
+  it.each(["juno-starter", "juno-pro"])("accepts the %s plan", (product) => {
+    expect(enquirySchema.safeParse({ ...valid, product }).success).toBe(true);
+  });
+
   it.each([
     ["name", " "],
     ["phone", "12345"],
     ["phone", "call me please"],
     ["businessType", ""],
-    ["product", "something-else"],
+    ["product", "whatsapp-automation"],
   ])("rejects %s = %j", (field, value) => {
     const result = enquirySchema.safeParse({ ...valid, [field]: value });
     expect(result.success).toBe(false);

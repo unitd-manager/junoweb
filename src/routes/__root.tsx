@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Smart software for modern businesses: WhatsApp automation, business tools and Juno AI for small businesses in India.",
+          "Smart software for modern businesses: Juno AI booking software for salons, clinics, tuition centres and gyms in India.",
       },
       { name: "author", content: "United Technologies" },
       { name: "theme-color", content: "#17151A" },
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Smart software for modern businesses: WhatsApp automation, business tools and Juno AI for small businesses in India.",
+          "Smart software for modern businesses: Juno AI booking software for salons, clinics, tuition centres and gyms in India.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -110,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
       },
     ],
   }),

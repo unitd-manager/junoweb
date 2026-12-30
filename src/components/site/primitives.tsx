@@ -151,9 +151,15 @@ export function PageHero({
   );
 }
 
-export function GetStartedButton({ label = "Get Started" }: { label?: string }) {
+export function GetStartedButton({
+  label = "Get Started",
+  variant = "default",
+}: {
+  label?: string;
+  variant?: "default" | "outline";
+}) {
   return (
-    <Button asChild size="lg">
+    <Button asChild size="lg" variant={variant}>
       <Link to="/contact">{label}</Link>
     </Button>
   );

@@ -30,12 +30,11 @@ const field = "h-12 rounded-lg bg-background px-4 text-base md:text-base";
 const BUSINESS_TYPES = [...INDUSTRIES, "Other"];
 const PRODUCT_OPTIONS = PRODUCTS.map((product) => ({ value: product.id, label: product.label }));
 
-export function ContactForm({ product, kind }: { product: string; kind: Enquiry["kind"] }) {
+export function ContactForm({ product }: { product: string }) {
   const send = useServerFn(submitEnquiry);
   const form = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
-      kind,
       name: "",
       businessName: "",
       phone: "",
@@ -61,9 +60,7 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
         <span className="grid size-16 place-items-center rounded-full bg-primary text-primary-foreground">
           <Check className="size-7" aria-hidden="true" />
         </span>
-        <h2 className="mt-5 text-2xl">
-          {kind === "waitlist" ? "You're on the list" : "Message sent"}
-        </h2>
+        <h2 className="mt-5 text-2xl">Message sent</h2>
         <p className="mt-3 max-w-sm text-muted-foreground">
           Thank you. We have your details and will contact you on the number you gave.
         </p>
@@ -139,7 +136,7 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
           name="product"
           render={({ field: input }) => (
             <FormItem className="sm:col-span-2">
-              <FormLabel>Product of interest</FormLabel>
+              <FormLabel>Juno AI plan</FormLabel>
               <Options value={input.value} onChange={input.onChange} options={PRODUCT_OPTIONS} />
               <FormMessage />
             </FormItem>
@@ -168,11 +165,7 @@ export function ContactForm({ product, kind }: { product: string; kind: Enquiry[
         <div className="sm:col-span-2">
           <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending}>
             {mutation.isPending && <LoaderCircle className="animate-spin" aria-hidden="true" />}
-            {mutation.isPending
-              ? "Sending"
-              : kind === "waitlist"
-                ? "Join the waitlist"
-                : "Send message"}
+            {mutation.isPending ? "Sending" : "Send message"}
           </Button>
           {mutation.isError && (
             <p role="alert" className="mt-4 text-destructive">

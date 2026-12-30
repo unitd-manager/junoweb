@@ -11,7 +11,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("contact_submissions").insert({
       id,
-      kind: data.kind,
+      kind: "enquiry",
       name: data.name,
       business_name: data.businessName || null,
       phone: data.phone,
@@ -27,7 +27,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 
     await notifyOwner(
       {
-        subject: data.kind === "waitlist" ? "New waitlist sign-up" : "New website enquiry",
+        subject: "New website enquiry",
         text: [
           `Name: ${data.name}`,
           `Business: ${data.businessName || "Not given"}`,

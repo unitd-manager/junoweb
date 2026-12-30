@@ -158,7 +158,7 @@ function About() {
         <SectionHeading
           title={
             <>
-              Beyond <Gold>automation</Gold>
+              Beyond <Gold>Juno AI</Gold>
             </>
           }
           text="We also build products for manufacturers, traders, schools, construction firms and service businesses, and deliver mobile, web, marketing and cloud services."

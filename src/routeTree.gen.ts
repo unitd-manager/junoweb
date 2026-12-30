@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AutomationToolsRouteImport } from './routes/automation-tools'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as JunoAiRouteImport } from './routes/juno-ai'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SalesPipelineRouteImport } from './routes/sales-pipeline'
 import { Route as SeoAuditRouteImport } from './routes/seo-audit'
 import { Route as SocialEngagementRouteImport } from './routes/social-engagement'
@@ -39,9 +41,19 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeaturesRoute = FeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JunoAiRoute = JunoAiRouteImport.update({
   id: '/juno-ai',
   path: '/juno-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SalesPipelineRoute = SalesPipelineRouteImport.update({
@@ -70,7 +82,9 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
   '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
+  '/pricing': typeof PricingRoute
   '/sales-pipeline': typeof SalesPipelineRoute
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
@@ -81,7 +95,9 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
   '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
+  '/pricing': typeof PricingRoute
   '/sales-pipeline': typeof SalesPipelineRoute
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
@@ -93,7 +109,9 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
   '/contact': typeof ContactRoute
+  '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
+  '/pricing': typeof PricingRoute
   '/sales-pipeline': typeof SalesPipelineRoute
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
@@ -106,7 +124,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/automation-tools'
     | '/contact'
+    | '/features'
     | '/juno-ai'
+    | '/pricing'
     | '/sales-pipeline'
     | '/seo-audit'
     | '/social-engagement'
@@ -117,7 +137,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/automation-tools'
     | '/contact'
+    | '/features'
     | '/juno-ai'
+    | '/pricing'
     | '/sales-pipeline'
     | '/seo-audit'
     | '/social-engagement'
@@ -128,7 +150,9 @@ export interface FileRouteTypes {
     | '/about'
     | '/automation-tools'
     | '/contact'
+    | '/features'
     | '/juno-ai'
+    | '/pricing'
     | '/sales-pipeline'
     | '/seo-audit'
     | '/social-engagement'
@@ -140,7 +164,9 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AutomationToolsRoute: typeof AutomationToolsRoute
   ContactRoute: typeof ContactRoute
+  FeaturesRoute: typeof FeaturesRoute
   JunoAiRoute: typeof JunoAiRoute
+  PricingRoute: typeof PricingRoute
   SalesPipelineRoute: typeof SalesPipelineRoute
   SeoAuditRoute: typeof SeoAuditRoute
   SocialEngagementRoute: typeof SocialEngagementRoute
@@ -177,11 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/features': {
+      id: '/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/juno-ai': {
       id: '/juno-ai'
       path: '/juno-ai'
       fullPath: '/juno-ai'
       preLoaderRoute: typeof JunoAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sales-pipeline': {
@@ -220,7 +260,9 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AutomationToolsRoute: AutomationToolsRoute,
   ContactRoute: ContactRoute,
+  FeaturesRoute: FeaturesRoute,
   JunoAiRoute: JunoAiRoute,
+  PricingRoute: PricingRoute,
   SalesPipelineRoute: SalesPipelineRoute,
   SeoAuditRoute: SeoAuditRoute,
   SocialEngagementRoute: SocialEngagementRoute,
