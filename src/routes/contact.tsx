@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ContactForm } from "@/components/site/contact-form";
-import { CallButton, GoldRing, Gold, Ribbons, WhatsAppButton } from "@/components/site/primitives";
+import { GoldRing, Gold, Ribbons } from "@/components/site/primitives";
 import { BRAND } from "@/content/site";
 import { findProduct } from "@/lib/enquiry";
 import { seo } from "@/lib/seo";
@@ -15,8 +15,8 @@ export const Route = createFileRoute("/contact")({
   },
   head: () =>
     seo(
-      "Contact United Technologies | Call or WhatsApp",
-      "Ask about Juno AI. Send a message, call or WhatsApp United Technologies on +91 78455 17357.",
+      "Contact United Technologies by email",
+      "Ask about Juno AI or email United Technologies support.",
     ),
   component: Contact,
 });
@@ -34,12 +34,10 @@ function Contact() {
             Talk to us about <Gold>Juno AI.</Gold>
           </h1>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            Share a little about your business and we'll help you choose a plan and get started.
-            Prefer to talk? Call or message us.
+            Share a little about your business and we'll help you choose a plan and get started. For
+            support, email us directly.
           </p>
-          <div className="mt-7 flex flex-col items-start gap-3">
-            <CallButton />
-            <WhatsAppButton label={`WhatsApp ${BRAND.phoneDisplay}`} />
+          <div className="mt-7">
             <a
               href={BRAND.emailHref}
               className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"

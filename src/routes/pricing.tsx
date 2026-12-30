@@ -10,16 +10,16 @@ export const Route = createFileRoute("/pricing")({
   head: () =>
     seo(
       "Juno AI Pricing: Starter ₹499, Pro ₹999 per month | United Technologies",
-      "Compare Juno AI Starter and Pro. Starter is ₹499 per month or ₹4,999 per year. Pro is ₹999 per month or ₹9,999 per year.",
+      "Compare Juno AI Starter and Pro. Starter is ₹499 per month or ₹5,988 per year. Pro is ₹999 per month or ₹11,988 per year.",
     ),
   component: Pricing,
 });
 
 const FAQS = [
   {
-    question: "How much do I save by paying yearly?",
+    question: "What are the monthly and yearly prices?",
     answer:
-      "About two months. Starter is ₹4,999 per year instead of ₹499 each month, and Pro is ₹9,999 per year instead of ₹999 each month.",
+      "Starter is ₹499 per month or ₹5,988 per year. Pro is ₹999 per month or ₹11,988 per year. Select Monthly or Yearly above to see the amount billed for that period.",
   },
   {
     question: "Can I use POS and billing on Starter?",

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AutomationToolsRouteImport } from './routes/automation-tools'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as JunoAiRouteImport } from './routes/juno-ai'
@@ -20,6 +21,7 @@ import { Route as SalesPipelineRouteImport } from './routes/sales-pipeline'
 import { Route as SeoAuditRouteImport } from './routes/seo-audit'
 import { Route as SocialEngagementRouteImport } from './routes/social-engagement'
 import { Route as WhatsappAutomationRouteImport } from './routes/whatsapp-automation'
+import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +36,11 @@ const AboutRoute = AboutRouteImport.update({
 const AutomationToolsRoute = AutomationToolsRouteImport.update({
   id: '/automation-tools',
   path: '/automation-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -76,11 +83,17 @@ const WhatsappAutomationRoute = WhatsappAutomationRouteImport.update({
   path: '/whatsapp-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
+  id: '/checkout/success',
+  path: '/checkout/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
+  '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
@@ -89,11 +102,13 @@ export interface FileRoutesByFullPath {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
+  '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
@@ -102,12 +117,14 @@ export interface FileRoutesByTo {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/automation-tools': typeof AutomationToolsRoute
+  '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
   '/juno-ai': typeof JunoAiRoute
@@ -116,6 +133,7 @@ export interface FileRoutesById {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/automation-tools'
+    | '/cart'
     | '/contact'
     | '/features'
     | '/juno-ai'
@@ -131,11 +150,13 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/checkout/success'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/automation-tools'
+    | '/cart'
     | '/contact'
     | '/features'
     | '/juno-ai'
@@ -144,11 +165,13 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/checkout/success'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/automation-tools'
+    | '/cart'
     | '/contact'
     | '/features'
     | '/juno-ai'
@@ -157,12 +180,14 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/checkout/success'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AutomationToolsRoute: typeof AutomationToolsRoute
+  CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
   FeaturesRoute: typeof FeaturesRoute
   JunoAiRoute: typeof JunoAiRoute
@@ -171,6 +196,7 @@ export interface RootRouteChildren {
   SeoAuditRoute: typeof SeoAuditRoute
   SocialEngagementRoute: typeof SocialEngagementRoute
   WhatsappAutomationRoute: typeof WhatsappAutomationRoute
+  CheckoutSuccessRoute: typeof CheckoutSuccessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/automation-tools'
       fullPath: '/automation-tools'
       preLoaderRoute: typeof AutomationToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -252,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatsappAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/success': {
+      id: '/checkout/success'
+      path: '/checkout/success'
+      fullPath: '/checkout/success'
+      preLoaderRoute: typeof CheckoutSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -259,6 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AutomationToolsRoute: AutomationToolsRoute,
+  CartRoute: CartRoute,
   ContactRoute: ContactRoute,
   FeaturesRoute: FeaturesRoute,
   JunoAiRoute: JunoAiRoute,
@@ -267,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   SeoAuditRoute: SeoAuditRoute,
   SocialEngagementRoute: SocialEngagementRoute,
   WhatsappAutomationRoute: WhatsappAutomationRoute,
+  CheckoutSuccessRoute: CheckoutSuccessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

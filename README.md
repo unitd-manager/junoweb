@@ -47,7 +47,10 @@ Pricing card: ₹499 per month, no hidden charges.
 Phone mockup matching the attached poster's layout, recoloured to this theme.
 
 CONTACT PAGE
-Form with name, business name, phone, business type, product of interest and message. Click-to-call and WhatsApp buttons for +91 78455 17357.
+Form with name, business name, phone, business type, product of interest and message. Support contact is by email only.
+
+PAYMENTS
+Juno AI Starter and Pro can be added to the single-plan cart and use Stripe Checkout subscriptions. A successful payment is verified by Stripe before the matching cart item is removed. Set the server-only `STRIPE_SECRET_KEY` in Lovable Secrets for deployments. Set `PUBLIC_APP_URL` to the canonical HTTPS site URL for Stripe return links. For local development, the checkout URL uses the current localhost origin; provide `STRIPE_SECRET_KEY` in the local server environment. Never expose or commit a Stripe secret key.
 
 RULES
 Mobile first. Smooth, subtle scroll animations. Accessible contrast. Reusable components. SEO titles and descriptions on each page. Do not invent customer numbers, testimonials, partner badges or certifications.

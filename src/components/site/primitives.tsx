@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { WhatsAppIcon } from "@/components/site/brand";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -165,21 +164,10 @@ export function GetStartedButton({
   );
 }
 
-export function WhatsAppButton({ label = "Chat on WhatsApp" }: { label?: string }) {
+export function SupportEmailButton({ label = "Email support" }: { label?: string }) {
   return (
     <Button asChild size="lg" variant="outline">
-      <a href={BRAND.whatsappHref} target="_blank" rel="noopener noreferrer">
-        <WhatsAppIcon />
-        {label}
-      </a>
-    </Button>
-  );
-}
-
-export function CallButton() {
-  return (
-    <Button asChild size="lg" variant="outline">
-      <a href={BRAND.phoneHref}>Call {BRAND.phoneDisplay}</a>
+      <a href={BRAND.emailHref}>{label}</a>
     </Button>
   );
 }
@@ -204,7 +192,7 @@ export function CtaBand({
           {children ?? (
             <>
               <GetStartedButton />
-              <WhatsAppButton />
+              <SupportEmailButton />
             </>
           )}
         </div>

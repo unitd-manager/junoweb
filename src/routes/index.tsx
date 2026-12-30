@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { DayCalendar } from "@/components/site/juno-screens";
-import { Plans } from "@/components/site/plans";
 import {
   CtaBand,
   GetStartedButton,
@@ -107,11 +106,15 @@ function Home() {
       </Section>
 
       <Section tone="raised">
-        <SectionHeading title="Two plans, priced for small businesses" className="mb-6" />
-        <Plans />
-        <Button asChild variant="link" className="mt-5 px-0">
-          <Link to="/pricing">Compare everything in both plans</Link>
-        </Button>
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <SectionHeading
+            title="Straightforward plans for your business"
+            text="Compare Starter and Pro pricing, features, and answers to common questions."
+          />
+          <Button asChild size="lg" className="shrink-0">
+            <Link to="/pricing">View pricing and compare plans</Link>
+          </Button>
+        </div>
       </Section>
 
       <CtaBand

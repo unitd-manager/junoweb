@@ -7,7 +7,7 @@ import {
   PageHero,
   Section,
   SectionHeading,
-  WhatsAppButton,
+  SupportEmailButton,
 } from "@/components/site/primitives";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -94,7 +94,7 @@ function About() {
         actions={
           <>
             <GetStartedButton label="Work with us" />
-            <WhatsAppButton />
+            <SupportEmailButton />
           </>
         }
         visual={

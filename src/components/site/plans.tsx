@@ -1,14 +1,13 @@
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { AddToCartButton } from "@/components/site/add-to-cart-button";
 import { Bullets } from "@/components/site/primitives";
-import { Button } from "@/components/ui/button";
 import { PLANS, type Billing } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const BILLING: { id: Billing; label: string }[] = [
   { id: "monthly", label: "Monthly" },
-  { id: "yearly", label: "Yearly, save 2 months" },
+  { id: "yearly", label: "Yearly" },
 ];
 
 /** Starter and Pro cards with a monthly or yearly price switch. */
@@ -56,11 +55,7 @@ export function Plans() {
                   per {billing === "monthly" ? "month" : "year"}
                 </span>
               </p>
-              <Button asChild size="lg" variant={pro ? "default" : "outline"} className="mt-6">
-                <Link to="/contact" search={{ product: plan.id }}>
-                  Choose {plan.name}
-                </Link>
-              </Button>
+              <AddToCartButton planId={plan.id} planName={plan.name} billing={billing} />
               <Bullets items={[...plan.highlights]} className="mt-7 border-t pt-6 text-[0.95rem]" />
             </article>
           );

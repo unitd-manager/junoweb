@@ -169,7 +169,11 @@ export function ContactForm({ product }: { product: string }) {
           </Button>
           {mutation.isError && (
             <p role="alert" className="mt-4 text-destructive">
-              Your message wasn't sent. Please try again, or call us on {BRAND.phoneDisplay}.
+              Your message wasn't sent. Please try again, or email us at{" "}
+              <a href={BRAND.emailHref} className="underline underline-offset-2">
+                {BRAND.email}
+              </a>
+              .
             </p>
           )}
         </div>

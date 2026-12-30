@@ -1,11 +1,8 @@
 export const BRAND = {
   name: "United Technologies",
   tagline: "Smart software for modern businesses",
-  phoneDisplay: "+91 78455 17357",
-  phoneHref: "tel:+917845517357",
   email: "info@unitdtechnologies.com",
   emailHref: "mailto:info@unitdtechnologies.com",
-  whatsappHref: "https://wa.me/917845517357",
 } as const;
 
 export const JUNO_LINKS = [
@@ -110,28 +107,30 @@ export const PLANS = [
     id: "juno-starter",
     name: "Starter",
     bestFor: "Small salons, single-chair businesses, tuition centres and small gyms",
-    price: { monthly: "₹499", yearly: "₹4,999" },
+    price: { monthly: "₹499", yearly: "₹5,988" },
+    pricePaise: { monthly: 49_900, yearly: 598_800 },
     highlights: [
       "1 location, up to 5 staff",
       "Online booking and calendar",
       "600 WhatsApp messages per month",
       "Confirmation, 24-hour and 2-hour reminders",
       "Google review requests",
-      "Email and WhatsApp support",
+      "Email support",
     ],
   },
   {
     id: "juno-pro",
     name: "Pro",
     bestFor: "Growing salons, multi-staff and multi-service centres",
-    price: { monthly: "₹999", yearly: "₹9,999" },
+    price: { monthly: "₹999", yearly: "₹11,988" },
+    pricePaise: { monthly: 99_900, yearly: 1_198_800 },
     highlights: [
       "1 location, up to 15 staff",
       "POS and billing included",
       "1,500 WhatsApp messages per month",
       "Offers, birthday wishes and win-back messages",
       "Team inbox with shared WhatsApp",
-      "Priority support and an onboarding call",
+      "Priority email support and an onboarding call",
     ],
   },
 ] as const;
@@ -186,5 +185,8 @@ export const COMPARISON: { group: string; rows: [string, string, string][] }[] =
       ["n8n automations", "Core 4–5 flows", "All flows and custom"],
     ],
   },
-  { group: "Help", rows: [["Support", "Email and WhatsApp", "Priority and onboarding call"]] },
+  {
+    group: "Help",
+    rows: [["Support", "Email", "Priority email support and onboarding call"]],
+  },
 ];

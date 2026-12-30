@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 
 import { Logo } from "@/components/site/brand";
+import { useCart } from "@/components/site/cart-store";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,14 +23,16 @@ import { BRAND, JUNO_LINKS } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 const navLink =
-  "inline-flex h-11 items-center gap-1.5 border-b-2 border-transparent text-[0.95rem] font-medium transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:border-primary";
+  "relative inline-flex h-11 items-center gap-1.5 px-1 text-[0.95rem] font-medium text-foreground/80 transition-colors after:absolute after:inset-x-1 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 focus-visible:text-primary focus-visible:outline-none data-[status=active]:text-foreground data-[status=active]:after:scale-x-100";
 const mobileLink =
-  "block border-l-2 border-transparent px-3 py-2.5 text-lg font-medium focus-visible:outline-2 focus-visible:outline-ring data-[status=active]:border-primary";
+  "block rounded-lg px-3 py-2.5 text-lg font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-none data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
+const junoMenuLinks = JUNO_LINKS.filter((link) => link.to !== "/pricing");
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const { item, hydrated } = useCart();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const onJuno = JUNO_LINKS.some((link) => link.to === pathname);
+  const onJuno = junoMenuLinks.some((link) => link.to === pathname);
   const close = () => setOpen(false);
 
   return (
@@ -38,18 +41,22 @@ export function SiteHeader() {
         <Link
           to="/"
           aria-label={`${BRAND.name}, home`}
-          className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-md focus-visible:outline-none"
         >
           <Logo className="h-12 md:h-14" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex">
           <Link to="/" className={navLink} activeOptions={{ exact: true }}>
             Home
           </Link>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
-              className={cn(navLink, "group cursor-pointer", onJuno && "border-primary")}
+              className={cn(
+                navLink,
+                "group cursor-pointer appearance-none border-0 bg-transparent",
+                onJuno && "text-foreground after:scale-x-100",
+              )}
             >
               Juno AI
               <ChevronDown
@@ -58,7 +65,7 @@ export function SiteHeader() {
               />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" sideOffset={10} className="w-72 rounded-xl p-1.5">
-              {JUNO_LINKS.map((link) => (
+              {junoMenuLinks.map((link) => (
                 <DropdownMenuItem
                   key={link.to}
                   asChild
@@ -72,6 +79,9 @@ export function SiteHeader() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+          <Link to="/pricing" className={navLink}>
+            Pricing
+          </Link>
           <Link to="/about" className={navLink}>
             About Us
           </Link>
@@ -80,7 +90,20 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="icon" className="relative">
+            <Link
+              to="/cart"
+              aria-label={!hydrated ? "Cart" : item ? "Cart, 1 item" : "Cart, empty"}
+            >
+              <ShoppingCart aria-hidden="true" />
+              {hydrated && item && (
+                <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-primary text-[0.7rem] font-bold text-primary-foreground">
+                  1
+                </span>
+              )}
+            </Link>
+          </Button>
           <Button asChild className="max-[359px]:hidden">
             <Link to="/contact">Get Started</Link>
           </Button>
@@ -99,6 +122,9 @@ export function SiteHeader() {
                 <Link to="/" onClick={close} className={mobileLink} activeOptions={{ exact: true }}>
                   Home
                 </Link>
+                <Link to="/pricing" onClick={close} className={mobileLink}>
+                  Pricing
+                </Link>
                 <Link to="/about" onClick={close} className={mobileLink}>
                   About Us
                 </Link>
@@ -106,7 +132,7 @@ export function SiteHeader() {
                   Contact
                 </Link>
                 <p className="mt-4 mb-1 px-3 text-sm text-muted-foreground">Juno AI</p>
-                {JUNO_LINKS.map((link) => (
+                {junoMenuLinks.map((link) => (
                   <Link key={link.to} to={link.to} onClick={close} className={mobileLink}>
                     {link.label}
                   </Link>
