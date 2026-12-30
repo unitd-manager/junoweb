@@ -6,9 +6,9 @@
 - [x] Use the name "United Technologies" everywhere (confirmed)
 
 ## Second round
-- [ ] Original logo, untouched, in header, footer and browser tab; white header to suit it
-- [ ] Smaller type everywhere, tighter alignment, fewer icons
-- [ ] Hover shadow on some sections, cursor light on others
-- [ ] Separate pages: /sales-pipeline, /seo-audit, /social-engagement; Task and Team Workflow stays at /automation-tools
-- [ ] About Us page from the owner's screenshot
-- [ ] Company email (waits on the owner: unreadable in the screenshot)
+- [x] Original logo, untouched, in header, footer and browser tab; dark header with the logo on a small white tab (full white bar rejected)
+- [x] Smaller type everywhere, tighter alignment, fewer icons
+- [x] Hover shadow on some sections, cursor light on others
+- [x] Separate pages: /sales-pipeline, /seo-audit, /social-engagement; Task and Team Workflow stays at /automation-tools
+- [x] About Us page from the owner's screenshot
+- [x] Company email info@unitdtechnologies.com in the footer and Contact page

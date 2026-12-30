@@ -53,6 +53,12 @@ function Contact() {
           <div className="mt-7 flex flex-col items-start gap-3">
             <CallButton />
             <WhatsAppButton label={`WhatsApp ${BRAND.phoneDisplay}`} />
+            <a
+              href={BRAND.emailHref}
+              className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              {BRAND.email}
+            </a>
           </div>
         </div>
         <ContactForm

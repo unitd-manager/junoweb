@@ -174,7 +174,7 @@
   );
 }
 
-/* White surface that suits the owner's logo: the header, its menus and the logo plate. */
+/* White surface for the owner's logo: the tab in the header and the plate in the footer. */
 @utility on-light {
   color-scheme: light;
   --background: oklch(1 0 0);

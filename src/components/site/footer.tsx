@@ -66,6 +66,11 @@ export function SiteFooter() {
                 Chat on WhatsApp
               </a>
             </li>
+            <li>
+              <a href={BRAND.emailHref} className={`${footerLink} break-all`}>
+                {BRAND.email}
+              </a>
+            </li>
           </ul>
         </div>
       </div>

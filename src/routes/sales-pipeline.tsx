@@ -33,7 +33,7 @@ const FEATURES = [
   },
   { title: "Lead nurturing", text: "Stay in touch with people who are interested but not ready." },
   {
-    title: "Automatic follow-up sequences",
+    title: "Automatic follow‑up sequences",
     text: "If someone does not answer, the next message goes out on its own.",
   },
   { title: "Response tracking", text: "Know who replied, who is waiting and who went quiet." },

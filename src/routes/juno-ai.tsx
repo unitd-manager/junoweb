@@ -90,7 +90,7 @@ function JunoAi() {
             </div>
             <Bullets
               items={JUNO_FEATURES.map((feature) => feature.label)}
-              className="sm:columns-2 md:columns-1 lg:columns-2"
+              className="gap-x-8 sm:columns-2 md:columns-1"
             />
           </div>
         </div>

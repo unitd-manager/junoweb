@@ -139,7 +139,7 @@ export function PageHero({
       <Ribbons className="-z-10 [mask-image:linear-gradient(to_right,transparent_40%,black_70%)] opacity-70 max-lg:opacity-25" />
       <div className="glow -top-40 right-[-10%] -z-10 size-[44rem]" />
       <div className="shell grid items-center gap-12 pt-12 pb-14 md:grid-cols-[1.1fr_1fr] md:gap-10 md:pt-16 md:pb-20 lg:gap-16">
-        <div>
+        <div className="md:self-start md:pt-4 lg:pt-10">
           {badge && <div className="mb-4">{badge}</div>}
           <h1 className="text-3xl leading-[1.15] sm:text-4xl lg:text-[2.75rem]">{title}</h1>
           <p className="mt-4 max-w-lg leading-relaxed text-muted-foreground lg:text-lg">{text}</p>

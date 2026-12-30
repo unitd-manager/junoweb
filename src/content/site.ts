@@ -15,6 +15,8 @@ export const BRAND = {
   tagline: "Smart software for modern businesses",
   phoneDisplay: "+91 78455 17357",
   phoneHref: "tel:+917845517357",
+  email: "info@unitdtechnologies.com",
+  emailHref: "mailto:info@unitdtechnologies.com",
   whatsappHref: "https://wa.me/917845517357",
 } as const;
 

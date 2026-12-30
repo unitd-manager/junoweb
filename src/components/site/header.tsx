@@ -33,14 +33,14 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 on-light border-b">
-      <div className="shell flex h-20 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b bg-background">
+      <div className="shell flex h-16 items-center md:h-18 justify-between gap-4">
         <Link
           to="/"
           aria-label={`${BRAND.name}, home`}
-          className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="on-light self-start rounded-b-xl px-3 pt-1.5 pb-2 shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:px-4"
         >
-          <Logo className="h-15 md:h-17" />
+          <Logo className="h-13 md:h-16" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
@@ -60,11 +60,7 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="center"
-              sideOffset={10}
-              className="on-light w-84 rounded-xl p-1.5"
-            >
+            <DropdownMenuContent align="center" sideOffset={10} className="w-84 rounded-xl p-1.5">
               {PRODUCT_LINKS.map((link) => (
                 <DropdownMenuItem
                   key={link.to}
@@ -101,7 +97,7 @@ export function SiteHeader() {
                 <Menu className="size-6!" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="on-light w-full overflow-y-auto sm:max-w-sm">
+            <SheetContent className="w-full overflow-y-auto sm:max-w-sm">
               <SheetHeader className="text-left">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Pages on this website</SheetDescription>
