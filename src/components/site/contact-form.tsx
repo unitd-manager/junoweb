@@ -36,6 +36,7 @@ export function ContactForm({ product }: { product: string }) {
     resolver: zodResolver(enquirySchema),
     defaultValues: {
       name: "",
+      email: "",
       businessName: "",
       phone: "",
       businessType: "",
@@ -62,7 +63,8 @@ export function ContactForm({ product }: { product: string }) {
         </span>
         <h2 className="mt-5 text-2xl">Message sent</h2>
         <p className="mt-3 max-w-sm text-muted-foreground">
-          Thank you. We have your details and will contact you on the number you gave.
+          Thank you. Your message has been emailed to our team. We will reply to the email or phone
+          number you provided.
         </p>
       </div>
     );
@@ -85,6 +87,19 @@ export function ContactForm({ product }: { product: string }) {
               <FormLabel>Name</FormLabel>
               <FormControl>
                 <Input autoComplete="name" className={field} {...input} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field: input }) => (
+            <FormItem>
+              <FormLabel>Email address</FormLabel>
+              <FormControl>
+                <Input type="email" autoComplete="email" className={field} {...input} />
               </FormControl>
               <FormMessage />
             </FormItem>

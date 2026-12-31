@@ -12,15 +12,11 @@ Do not use dusty purple for small text on dark backgrounds.
 Use soft purple glows, flowing curved shapes and gold circle details. Headings in an elegant display font, body in a clean sans-serif.
 
 PAGES
-Home, WhatsApp Automation, Automation Tools, Juno AI, Contact.
-Sticky header with logo, menu and a gold "Get Started" button. A Products dropdown lists the three product pages.
+Home (the combined home and About Juno AI landing page), Juno AI features, Pricing, About Us, Contact.
+The logo links to the home page. The header links directly to Juno AI features with no dropdown, followed by Pricing, About Us and Contact.
 
 HOME
-1. Hero: "Put your daily business work on autopilot." Short subtext about WhatsApp automation, business automation tools and Juno AI. Buttons: "Get Started" and "Explore Products". On the right, an animated WhatsApp-style chat showing a customer booking an appointment and getting an instant confirmation and reminder.
-2. Three product cards: WhatsApp Automation, Automation Tools, Juno AI.
-3. Industries: kirana stores, salons, boutiques, clinics, tuition centres, gyms, PG owners, restaurants, shops, real estate agents, consultants, service businesses.
-4. How it works: Tell us your process, We set it up, It runs automatically.
-5. Call-to-action band and footer.
+The home page combines the former home and About Juno AI content. It introduces Juno AI, shows coded appointment and weekly staff-scheduling previews using sample data, demonstrates the WhatsApp reminder flow, summarizes its features and intended businesses, explains how setup works, and links to pricing and contact.
 
 WHATSAPP AUTOMATION PAGE
 One card per service, each with an icon, what it automates and who it is for.
@@ -40,17 +36,23 @@ Four alternating image-and-text sections with a "Coming Soon" badge and a "Join 
 3. Social Media Engagement: AI replies to comments and DMs. Example: a user comments "LINK" and gets the link by DM. Chatbots answer questions and explain products and services.
 4. Task and Team Workflow: turn work requirements into tasks, estimate time, assign and schedule by availability and workload, track notifications, acknowledgements and progress, collect daily updates and send reports to the manager.
 
-JUNO AI PAGE
-Headline: "Meet Juno AI, your smart booking assistant." Bookings, schedules, customers and sales in one app for salons, clinics, studios and more.
-Features: online booking, appointment scheduling, customer management, staff scheduling, automated reminders, POS, memberships, marketing.
-Pricing card: ₹499 per month, no hidden charges.
-Phone mockup matching the attached poster's layout, recoloured to this theme.
+JUNO AI FEATURES PAGE
+The direct Juno AI navigation link opens the feature page. It presents online booking, appointment scheduling, customer management, staff scheduling, automated reminders, POS and marketing, with an interactive 3D-style product visual in the hero.
 
 CONTACT PAGE
 Form with name, business name, phone, business type, product of interest and message. Support contact is by email only.
 
 PAYMENTS
-Juno AI Starter and Pro can be added to the single-plan cart and use Stripe Checkout subscriptions. A successful payment is verified by Stripe before the matching cart item is removed. Set the server-only `STRIPE_SECRET_KEY` in Lovable Secrets for deployments. Set `PUBLIC_APP_URL` to the canonical HTTPS site URL for Stripe return links. For local development, the checkout URL uses the current localhost origin; provide `STRIPE_SECRET_KEY` in the local server environment. Never expose or commit a Stripe secret key.
+Juno AI Starter and Pro can be added to the single-plan cart and use Stripe Checkout subscriptions. Checkout attempts and Stripe-verified results are stored in the MySQL `payments` table; a Stripe webhook at `/api/stripe-webhook` records completion even if the customer does not return to the success page. Configure the webhook for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, and `checkout.session.expired`, and set its signing secret as `STRIPE_WEBHOOK_SECRET`. Also set `STRIPE_SECRET_KEY` and `PUBLIC_APP_URL` as server-side environment variables on the Node host. Never expose or commit a Stripe secret key. Card numbers and security codes remain with Stripe and are never stored by this app. Webhook events update the initial Checkout record; recurring invoice history is not currently recorded.
+
+CONTACT EMAIL
+Contact enquiries are stored in the MySQL `contact_enquiries` table and emailed to `SMTP_USER`. Visitors provide their email, which is saved and used as Reply-To. SMTP credentials stay server-side in `.env`.
+
+MYSQL DATABASE
+The app uses two tables only: `contact_enquiries` for contact details/messages and `payments` for Stripe checkout/subscription references, amounts, currency and payment status. Card numbers and security codes are never stored. Install MySQL with XAMPP, configure `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, and `MYSQL_PASSWORD` in the ignored `.env`, then run `npm run db:setup` to create the database and tables. For local XAMPP defaults, use `127.0.0.1`, port `3306`, database `juno_business`, and user `root`; set the password that your local MySQL account actually uses.
+
+SELF-HOSTED NODE DEPLOYMENT
+Production builds target a Node.js server because Cloudflare Workers cannot connect directly to MySQL over TCP. On your Node host, configure the MySQL, SMTP, Stripe, and webhook variables as server-side environment secrets, install dependencies with `npm ci`, build with `npm run build`, and start with `npm start`. The hosted Node app must be allowed to connect to the live MySQL server; do not expose MySQL publicly without restricting access and enabling TLS. `npm run db:setup` creates missing tables on the configured database and should be run once before serving requests.
 
 RULES
 Mobile first. Smooth, subtle scroll animations. Accessible contrast. Reusable components. SEO titles and descriptions on each page. Do not invent customer numbers, testimonials, partner badges or certifications.

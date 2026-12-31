@@ -33,6 +33,7 @@ use the editor.
 
 - Site-wide layout (header, footer, skip link) lives in `src/routes/__root.tsx`; shared marketing pieces live in `src/components/site/`, page copy data in `src/content/site.ts`. Why: pages stay thin and copy is edited in one place.
 - Product visuals are coded components, not screenshots. Why: they follow the theme tokens and stay sharp at every size.
-- All enquiries go through the one `submitEnquiry` server function into `contact_submissions`; the table has no public policies. Why: visitors must never read leads.
+- All contact enquiries go through the `submitEnquiry` server function, are stored in MySQL, and emailed to the configured support account.
+- Successful Stripe checkout sessions are stored in MySQL by Stripe session ID; never store payment card numbers or security codes.
 - Hover effects come from two CSS utilities in `src/styles.css`: `lift` (shadow) and `lit` (light that follows the pointer, driven by one listener in `__root.tsx`). Why: one behaviour, no per-card JavaScript.
 - Light surfaces (header and footer) use the `on-lilac` utility, which re-points the theme tokens. Why: the original logo needs a light surface, and components inside keep using the same token classes.

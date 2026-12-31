@@ -12,6 +12,7 @@ export function findProduct(id: string | undefined) {
 
 export const enquirySchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100, "Please use a shorter name"),
+  email: z.string().trim().email("Please enter a valid email address").max(254),
   businessName: z.string().trim().max(150, "Please use a shorter business name"),
   phone: z
     .string()

@@ -9,7 +9,7 @@ const checkoutInput = z.object({
   billing: z.enum(["monthly", "yearly"]),
 });
 
-const checkoutResponse = z.object({ url: z.string().url() });
+const checkoutResponse = z.object({ id: z.string(), url: z.string().url() });
 const stripeErrorResponse = z.object({
   error: z.object({ message: z.string().optional() }),
 });
@@ -94,13 +94,29 @@ export const createStripeCheckoutSession = createServerFn({ method: "POST" })
       throw new Error("Could not create a Stripe checkout session");
     }
 
-    return session.data;
+    const { recordCheckoutStarted } = await import("./mysql.server");
+    await recordCheckoutStarted({
+      sessionId: session.data.id,
+      planId: plan.id,
+      billing: data.billing,
+      amountMinor: plan.pricePaise[data.billing],
+      currency: "inr",
+    });
+
+    return { url: session.data.url };
   });
 
 const sessionIdSchema = z.string().regex(/^cs_(?:test|live)_[A-Za-z0-9]+$/);
 const checkoutStatusResponse = z.object({
   status: z.enum(["open", "complete", "expired"]),
   payment_status: z.enum(["paid", "unpaid", "no_payment_required"]),
+  customer_details: z
+    .object({ email: z.string().email().nullable().optional() })
+    .nullable()
+    .optional(),
+  subscription: z.string().nullable().optional(),
+  amount_total: z.number().int().nonnegative(),
+  currency: z.string().length(3),
   metadata: z.object({
     plan_id: z.enum(["juno-starter", "juno-pro"]),
     billing_period: z.enum(["monthly", "yearly"]),
@@ -132,8 +148,23 @@ export const verifyStripeCheckoutSession = createServerFn({ method: "POST" })
       throw new Error("Could not verify the Stripe checkout session");
     }
 
+    const paid = session.data.status === "complete" && session.data.payment_status !== "unpaid";
+    const paymentStatus =
+      session.data.status === "expired" ? "expired" : paid ? session.data.payment_status : "unpaid";
+    const { recordVerifiedCheckout } = await import("./mysql.server");
+    await recordVerifiedCheckout({
+      sessionId: data.sessionId,
+      subscriptionId: session.data.subscription ?? null,
+      customerEmail: session.data.customer_details?.email ?? null,
+      planId: session.data.metadata.plan_id,
+      billing: session.data.metadata.billing_period,
+      amountMinor: session.data.amount_total,
+      currency: session.data.currency,
+      paymentStatus,
+    });
+
     return {
-      paid: session.data.status === "complete" && session.data.payment_status !== "unpaid",
+      paid,
       planId: session.data.metadata.plan_id,
       billing: session.data.metadata.billing_period,
     };

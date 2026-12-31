@@ -1,16 +1,10 @@
-import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, ShoppingCart } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Menu, ShoppingCart } from "lucide-react";
 import { useState } from "react";
 
 import { Logo } from "@/components/site/brand";
 import { useCart } from "@/components/site/cart-store";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Sheet,
   SheetContent,
@@ -20,19 +14,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { BRAND, JUNO_LINKS } from "@/content/site";
-import { cn } from "@/lib/utils";
 
 const navLink =
   "relative inline-flex h-11 items-center gap-1.5 px-1 text-[0.95rem] font-medium text-foreground/80 transition-colors after:absolute after:inset-x-1 after:bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 focus-visible:text-primary focus-visible:outline-none data-[status=active]:text-foreground data-[status=active]:after:scale-x-100";
 const mobileLink =
   "block rounded-lg px-3 py-2.5 text-lg font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:outline-none data-[status=active]:bg-accent data-[status=active]:text-accent-foreground";
-const junoMenuLinks = JUNO_LINKS.filter((link) => link.to !== "/pricing");
-
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { item, hydrated } = useCart();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const onJuno = junoMenuLinks.some((link) => link.to === pathname);
   const close = () => setOpen(false);
 
   return (
@@ -50,38 +39,11 @@ export function SiteHeader() {
           <Link to="/" className={navLink} activeOptions={{ exact: true }}>
             Home
           </Link>
-          <DropdownMenu modal={false}>
-            <DropdownMenuTrigger
-              className={cn(
-                navLink,
-                "group cursor-pointer appearance-none border-0 bg-transparent",
-                onJuno && "text-foreground after:scale-x-100",
-              )}
-            >
-              Juno AI
-              <ChevronDown
-                className="size-4 transition-transform group-data-[state=open]:rotate-180"
-                aria-hidden="true"
-              />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="center" sideOffset={10} className="w-72 rounded-xl p-1.5">
-              {junoMenuLinks.map((link) => (
-                <DropdownMenuItem
-                  key={link.to}
-                  asChild
-                  className="cursor-pointer rounded-lg px-3 py-2.5"
-                >
-                  <Link to={link.to} className="flex flex-col items-start gap-0.5">
-                    <span className="text-[0.95rem] font-semibold">{link.label}</span>
-                    <span className="text-sm text-muted-foreground">{link.blurb}</span>
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Link to="/pricing" className={navLink}>
-            Pricing
-          </Link>
+          {JUNO_LINKS.map((link) => (
+            <Link key={link.to} to={link.to} className={navLink}>
+              {link.label}
+            </Link>
+          ))}
           <Link to="/about" className={navLink}>
             About Us
           </Link>
@@ -122,6 +84,11 @@ export function SiteHeader() {
                 <Link to="/" onClick={close} className={mobileLink} activeOptions={{ exact: true }}>
                   Home
                 </Link>
+                {JUNO_LINKS.filter((link) => link.to !== "/pricing").map((link) => (
+                  <Link key={link.to} to={link.to} onClick={close} className={mobileLink}>
+                    {link.label}
+                  </Link>
+                ))}
                 <Link to="/pricing" onClick={close} className={mobileLink}>
                   Pricing
                 </Link>
@@ -131,12 +98,6 @@ export function SiteHeader() {
                 <Link to="/contact" onClick={close} className={mobileLink}>
                   Contact
                 </Link>
-                <p className="mt-4 mb-1 px-3 text-sm text-muted-foreground">Juno AI</p>
-                {junoMenuLinks.map((link) => (
-                  <Link key={link.to} to={link.to} onClick={close} className={mobileLink}>
-                    {link.label}
-                  </Link>
-                ))}
                 <Button asChild size="lg" className="mt-8 w-full">
                   <Link to="/contact" onClick={close}>
                     Get Started

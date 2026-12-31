@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { DayCalendar } from "@/components/site/juno-screens";
+import { ReminderChat } from "@/components/site/chat";
+import { DashboardHeroVisual, WeeklySchedulePreview } from "@/components/site/product-screens";
 import {
   CtaBand,
   GetStartedButton,
@@ -37,6 +38,13 @@ const STEPS = [
   },
 ];
 
+const AUDIENCE = [
+  ["Salons and studios", "Fill every chair and keep each stylist's day in order."],
+  ["Clinics", "Keep the appointment book tidy and remind patients before each visit."],
+  ["Tuition centres", "Organise sessions, tutors and student contacts in one place."],
+  ["Gyms", "Look after memberships, trainers and bookings together."],
+];
+
 function Home() {
   return (
     <>
@@ -51,11 +59,11 @@ function Home() {
           <>
             <GetStartedButton />
             <Button asChild size="lg" variant="outline">
-              <Link to="/juno-ai">Explore Juno AI</Link>
+              <Link to="/features">Explore Juno AI</Link>
             </Button>
           </>
         }
-        visual={<DayCalendar />}
+        visual={<DashboardHeroVisual />}
       />
 
       <Section tone="raised">
@@ -86,6 +94,53 @@ function Home() {
             ))}
           </ul>
         </div>
+      </Section>
+
+      <Section tone="raised">
+        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading
+              title="A working week everyone can see"
+              text="Set weekly hours for your staff, see availability at a glance, and keep appointment assignments organized."
+            />
+            <Button asChild variant="outline" className="mt-6">
+              <Link to="/features#staff">Explore staff scheduling</Link>
+            </Button>
+          </div>
+          <WeeklySchedulePreview />
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeading
+              title="Meet Juno AI, your smart booking assistant"
+              text="Juno AI brings bookings, schedules, customers and sales together in one app. It confirms appointments, sends reminders and asks for reviews, so your team can focus on customers."
+            />
+            <Button asChild variant="outline" className="mt-6">
+              <Link to="/features">Explore Juno AI</Link>
+            </Button>
+          </div>
+          <ReminderChat />
+        </div>
+      </Section>
+
+      <Section tone="raised">
+        <SectionHeading
+          title="Made for businesses that run on appointments"
+          text="One clear view for the teams and customers you look after every day."
+        />
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+          {AUDIENCE.map(([name, text]) => (
+            <div key={name} className="reveal lit rounded-xl border bg-card p-6">
+              <dt className="text-lg font-semibold">{name}</dt>
+              <dd className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                {text}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
       <Section>

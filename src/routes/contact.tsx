@@ -34,8 +34,9 @@ function Contact() {
             Talk to us about <Gold>Juno AI.</Gold>
           </h1>
           <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
-            Share a little about your business and we'll help you choose a plan and get started. For
-            support, email us directly.
+            Share a little about your business and we'll help you choose a plan and get started.
+            Form messages are sent from our email address below. Include your email so we can reply;
+            no sign-in is needed.
           </p>
           <div className="mt-7">
             <a

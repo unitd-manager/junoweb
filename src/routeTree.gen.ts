@@ -21,6 +21,7 @@ import { Route as SalesPipelineRouteImport } from './routes/sales-pipeline'
 import { Route as SeoAuditRouteImport } from './routes/seo-audit'
 import { Route as SocialEngagementRouteImport } from './routes/social-engagement'
 import { Route as WhatsappAutomationRouteImport } from './routes/whatsapp-automation'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api.stripe-webhook'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout.success'
 
 const IndexRoute = IndexRouteImport.update({
@@ -83,6 +84,11 @@ const WhatsappAutomationRoute = WhatsappAutomationRouteImport.update({
   path: '/whatsapp-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe-webhook',
+  path: '/api/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CheckoutSuccessRoute = CheckoutSuccessRouteImport.update({
   id: '/checkout/success',
   path: '/checkout/success',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRoutesByTo {
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRoutesById {
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/seo-audit': typeof SeoAuditRoute
   '/social-engagement': typeof SocialEngagementRoute
   '/whatsapp-automation': typeof WhatsappAutomationRoute
+  '/api/stripe-webhook': typeof ApiStripeWebhookRoute
   '/checkout/success': typeof CheckoutSuccessRoute
 }
 export interface FileRouteTypes {
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/api/stripe-webhook'
     | '/checkout/success'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/api/stripe-webhook'
     | '/checkout/success'
   id:
     | '__root__'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/seo-audit'
     | '/social-engagement'
     | '/whatsapp-automation'
+    | '/api/stripe-webhook'
     | '/checkout/success'
   fileRoutesById: FileRoutesById
 }
@@ -196,6 +208,7 @@ export interface RootRouteChildren {
   SeoAuditRoute: typeof SeoAuditRoute
   SocialEngagementRoute: typeof SocialEngagementRoute
   WhatsappAutomationRoute: typeof WhatsappAutomationRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
 }
 
@@ -285,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatsappAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/stripe-webhook': {
+      id: '/api/stripe-webhook'
+      path: '/api/stripe-webhook'
+      fullPath: '/api/stripe-webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/checkout/success': {
       id: '/checkout/success'
       path: '/checkout/success'
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   SeoAuditRoute: SeoAuditRoute,
   SocialEngagementRoute: SocialEngagementRoute,
   WhatsappAutomationRoute: WhatsappAutomationRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
 }
 export const routeTree = rootRouteImport

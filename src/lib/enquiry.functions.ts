@@ -1,4 +1,3 @@
-import { notifyOwner } from "@lovable.dev/email-js";
 import { createServerFn } from "@tanstack/react-start";
 
 import { enquirySchema, findProduct } from "./enquiry";
@@ -6,39 +5,41 @@ import { enquirySchema, findProduct } from "./enquiry";
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((data) => enquirySchema.parse(data))
   .handler(async ({ data }) => {
-    const id = crypto.randomUUID();
     const product = findProduct(data.product)?.label ?? data.product;
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
-      id,
-      kind: "enquiry",
+    if (data.trap) return { ok: true };
+    const { createContactEnquiry, updateContactEmailStatus } = await import("./mysql.server");
+    const enquiryId = await createContactEnquiry({
       name: data.name,
-      business_name: data.businessName || null,
+      email: data.email,
+      businessName: data.businessName || null,
       phone: data.phone,
-      business_type: data.businessType,
+      businessType: data.businessType,
       product,
       message: data.message || null,
     });
-    if (error) {
-      console.error("Could not save enquiry:", error.message);
-      return { ok: false };
-    }
-    if (data.trap) return { ok: true }; // a bot: stored, not emailed
 
-    await notifyOwner(
-      {
-        subject: "New website enquiry",
-        text: [
-          `Name: ${data.name}`,
-          `Business: ${data.businessName || "Not given"}`,
-          `Phone: ${data.phone}`,
-          `Business type: ${data.businessType}`,
-          `Product: ${product}`,
-          "",
-          data.message || "No message",
-        ].join("\n"),
-      },
-      { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `enquiry-${id}` },
-    );
+    const email = {
+      subject: "New website enquiry",
+      text: [
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Business: ${data.businessName || "Not given"}`,
+        `Phone: ${data.phone}`,
+        `Business type: ${data.businessType}`,
+        `Product: ${product}`,
+        "",
+        data.message || "No message",
+      ].join("\n"),
+      replyTo: data.email,
+    };
+
+    try {
+      const { sendSmtpMail } = await import("./mail.server");
+      await sendSmtpMail(email);
+    } catch (error) {
+      await updateContactEmailStatus(enquiryId, "failed");
+      throw error;
+    }
+    await updateContactEmailStatus(enquiryId, "sent");
     return { ok: true };
   });

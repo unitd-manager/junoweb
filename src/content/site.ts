@@ -1,14 +1,13 @@
 export const BRAND = {
   name: "United Technologies",
   tagline: "Smart software for modern businesses",
-  email: "info@unitdtechnologies.com",
-  emailHref: "mailto:info@unitdtechnologies.com",
+  email: "bushra@unitdtechnologies.com",
+  emailHref: "mailto:bushra@unitdtechnologies.com",
 } as const;
 
 export const JUNO_LINKS = [
-  { to: "/juno-ai", label: "About Juno AI", blurb: "What it does and who it is for" },
-  { to: "/features", label: "Features", blurb: "Bookings, staff, clients and billing" },
-  { to: "/pricing", label: "Pricing", blurb: "Starter and Pro plans compared" },
+  { to: "/features", label: "Juno AI" },
+  { to: "/pricing", label: "Pricing" },
 ] as const;
 
 /** Business types offered in the contact form. */

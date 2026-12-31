@@ -4,6 +4,7 @@ import { enquirySchema } from "@/lib/enquiry";
 
 const valid = {
   name: "Priya",
+  email: "priya@example.com",
   businessName: "",
   phone: "+91 78455 17357",
   businessType: "Salons",
@@ -23,6 +24,7 @@ describe("enquiry form rules", () => {
 
   it.each([
     ["name", " "],
+    ["email", "not-an-email"],
     ["phone", "12345"],
     ["phone", "call me please"],
     ["businessType", ""],
